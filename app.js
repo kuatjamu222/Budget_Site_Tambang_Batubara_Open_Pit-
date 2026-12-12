@@ -1,0 +1,156 @@
+/* app.js - Budget Site Tambang Batubara Open Pit (Create by JIM). Rumus dari formulas.js (sama dgn budget.py). */
+const FM = FORMULAS, KEY = "bstbop_v1", J = (o) => JSON.parse(JSON.stringify(o));
+const bk = (id) => (typeof DATA_BIAYA !== "undefined" ? getBiaya(id) : null);
+const DEF = {
+  kurs: bk(DATA_BIAYA.kurs[0]) || 18423, solar: bk(DATA_BIAYA.solar[1]) || 23700, bunga: bk(DATA_BIAYA.bunga_leasing) || 0.0881,
+  pel: 0.12, margin: 0.15, pph: 0.22, ohd: 0.05, fixed: 0, pa: 0.9, ua: 0.85, ef: 0.83, dens: 2.2, densBB: 1.3, tarifOB: 43500, tarifBB: 44500, sr: 5.2, srAuto: false, own: { Lo: 0, Ho: 0, Lb: 0, Hb: 0 },
+  jamT: [540, 470, 500, 540, 570, 560, 585, 585, 560, 565, 525, 515],
+  ob: [520000, 500000, 480000, 580000, 640000, 680000, 700000, 700000, 680000, 640000, 560000, 520000],
+  bb: [100000, 95000, 95000, 115000, 125000, 135000, 140000, 140000, 135000, 125000, 110000, 100000],
+  L: { nama: "Excavator PC1250 (contoh Excel)", bucket: 6.7, ff: 0.85, sf: 0.8, ct: 28, harga: 1150000, umur: 5, jam: 5000, sisa: 0.2, asr: 0.02, lph: 95, nBan: 0, hBan: 0, uBan: 4000, fRep: 0.9, gaji: 12000000, nOpr: 2 },
+  H: { merk: "CATERPILLAR", model: "777 (07)", ton: 91.7, m3: 64.1, sf: 0.8, jarak: 2500, vIsi: 22, vKosong: 32, spot: 2.5, antri: 1, pass: 10,
+    harga: 900000, umur: 5, jam: 5000, sisa: 0.2, asr: 0.02, lph: 62, nBan: 6, hBan: 7500, uBan: 4000, fRep: 0.9, gaji: 12000000, nOpr: 2 },
+  Lb: { nama: "Excavator PC650 (contoh Excel)", bucket: 4.5, ff: 0.8, sf: 0.75, ct: 25, harga: 650000, umur: 5, jam: 5000, sisa: 0.2, asr: 0.02, lph: 60, nBan: 0, hBan: 0, uBan: 4000, fRep: 0.9, gaji: 12000000, nOpr: 2 },
+  Hb: { nama: "HD465 (contoh Excel)", ton: 40, m3: 36, sf: 0.75, jarak: 5000, vIsi: 25, vKosong: 35, spot: 2.5, antri: 1, pass: 10, harga: 450000, umur: 5, jam: 5000, sisa: 0.2, asr: 0.02, lph: 38, nBan: 6, hBan: 4500, uBan: 4000, fRep: 0.9, gaji: 12000000, nOpr: 2 },
+  baru: [], appr: { pm: false, ho: false }, ak: { unit: 12, pa: 0.85, ua: 0.8, prod: 95, total: 0 }, cmp: []
+};
+let S = J(DEF);
+try { const t = JSON.parse(localStorage.getItem(KEY)); if (t) S = Object.assign(J(DEF), t); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+function cost(a, s) {
+  const h = a.harga * s.kurs, d = FM.depresiasi.fn(h, a.sisa, a.umur, a.jam), b = FM.bunga.fn(h, a.sisa, a.umur, a.jam, s.bunga),
+    as = FM.asuransi.fn(h, a.sisa, a.umur, a.jam, a.asr), own = FM.totalOwning.fn(d, b, as), so = FM.solar.fn(a.lph, s.solar),
+    pl = FM.pelumas.fn(so, s.pel), bn = FM.ban.fn(a.nBan, a.hBan, s.kurs, a.uBan), rep = FM.perbaikan.fn(d, a.fRep),
+    op = FM.operator.fn(a.gaji, a.nOpr, a.jam), opr = FM.totalOperating.fn(so, pl, bn, rep, op);
+  return { d, b, as, own, so, pl, bn, rep, op, opr, tot: own + opr, sewa: FM.tarifSewa.fn(own, opr, s.margin) };
+}
+function fleet(s, H = s.H, L = s.L, dens = s.dens) {
+  const pl = FM.prodLoader.fn(L.bucket, L.ff, L.sf, L.ct, s.ef), pay = Math.min(bagi(H.ton, dens), H.m3 * H.sf),
+    cyc = FM.cycleTime.fn(H.pass, L.ct, H.jarak / 1000, H.vIsi, H.vKosong, H.spot, H.antri), ph = FM.prodHauler.fn(pay, cyc, s.ef),
+    ideal = FM.fleetMatching.fn(pl, ph), nH = Math.ceil(ideal);
+  return { pl, pay, cyc, ph, ideal, nH, mf: bagi(nH * H.pass * L.ct / 60, cyc) };
+}
+const obAt = (s, i) => (s.srAuto ? s.bb[i] * s.sr : s.ob[i]);
+function model(s) {
+  const f = fleet(s), fb = fleet(s, s.Hb, s.Lb, s.densBB), cL = cost(s.L, s), cH = cost(s.H, s), cLb = cost(s.Lb, s), cHb = cost(s.Hb, s), rows = [];
+  for (let m = 0; m < 12; m++) {
+    const jam = FM.jamEfektif.fn(s.jamT[m], s.pa, s.ua), ob = obAt(s, m), bb = s.bb[m], bbB = bagi(bb, s.densBB),
+      nLo = FM.kebutuhanUnit.fn(ob, f.pl, jam), nHo = FM.kebutuhanUnit.fn(ob, f.ph, jam), nLb = FM.kebutuhanUnit.fn(bbB, fb.pl, jam), nHb = FM.kebutuhanUnit.fn(bbB, fb.ph, jam),
+      bOB = (nLo * cL.tot + nHo * cH.tot) * jam, bBB = (nLb * cLb.tot + nHb * cHb.tot) * jam, biaya = bOB + bBB + s.fixed,
+      rev = FM.revenue.fn(ob, s.tarifOB, bb, s.tarifBB), gp = FM.grossProfit.fn(rev, biaya), oh = FM.overhead.fn(rev, s.ohd), tax = FM.pajak.fn(gp - oh, s.pph),
+      solarL = (nLo * s.L.lph + nHo * s.H.lph + nLb * s.Lb.lph + nHb * s.Hb.lph) * jam;
+    rows.push({ m: m + 1, jam, ob, bb, bbB, vol: ob + bbB, sr: FM.stripping.fn(ob, bb), nLo, nHo, nLb, nHb, fO: FM.fleetPit.fn(nLo, nHo), fB: FM.fleetPit.fn(nLb, nHb),
+      uLo: bagi(ob, nLo * f.pl * jam), uHo: bagi(ob, nHo * f.ph * jam), uLb: bagi(bbB, nLb * fb.pl * jam), uHb: bagi(bbB, nHb * fb.ph * jam),
+      bOB, bBB, biaya, rev, gp, oh, tax, ln: FM.labaBersih.fn(gp, oh, tax), solarL });
+  }
+  const T = (k) => rows.reduce((a, r) => a + r[k], 0), obT = T("ob"), bbT = T("bb"), vol = T("vol"), biaya = T("biaya"), sr = FM.stripping.fn(obT, bbT),
+    perBcmOB = bagi(T("bOB"), obT), perTonBB = bagi(T("bBB"), bbT);
+  return { f, fb, cL, cH, cLb, cHb, rows, obT, bbT, vol, biaya, rev: T("rev"), gp: T("gp"), ln: T("ln"), sr, perBcmOB, perTonBB, perTonFull: FM.biayaTonBB.fn(perTonBB, sr, perBcmOB),
+    perBcm: bagi(biaya, vol), solarBcm: bagi(T("solarL"), vol), nHavg: T("nHo") / 12, jamAvg: T("jam") / 12 };
+}
+function compare(s, a) {
+  const H = Object.assign({}, s.H, { ton: a.kapasitas_bak_ton ?? s.H.ton, m3: a.kapasitas_bak_m3 ?? s.H.m3, lph: a.konsumsi_solar_lph ?? s.H.lph, harga: a.harga_baru_usd ?? s.H.harga }),
+    f = fleet(s, H), c = cost(H, s);
+  return { nama: a.merk + " " + a.model, ph: f.ph, tot: c.tot, perBcm: bagi(c.tot, f.ph), solarBcm: bagi(H.lph, f.ph), dummy: a.harga_baru_usd == null || a.konsumsi_solar_lph == null };
+}
+const DB = () => DATA_ALAT.concat(S.baru);
+function ctx(s, w) {
+  const cb = w === "Lb" || w === "Hb", a = { L: s.L, H: s.H, Lb: s.Lb, Hb: s.Hb }[w] || s.H, Lx = cb ? s.Lb : s.L, Hx = cb ? s.Hb : s.H, m = model(s), f = cb ? m.fb : m.f, r = m.rows[0];
+  return { harga: a.harga, kurs: s.kurs, sisa: a.sisa, umur: a.umur, jam: a.jam, bunga: s.bunga, asuransi: a.asr, konsumsiSolar: a.lph, hargaSolar: s.solar, pelumas: s.pel,
+    nBan: a.nBan, hargaBan: a.hBan, umurBan: a.uBan, faktorPerbaikan: a.fRep, gaji: a.gaji, nOperator: a.nOpr, margin: s.margin, bucket: Lx.bucket, ff: Lx.ff, sf: Lx.sf,
+    ctLoader: Lx.ct, efLoader: s.ef, densitas: cb ? s.densBB : s.dens, payloadBcm: f.pay, jarak: Hx.jarak, vIsi: Hx.vIsi, vKosong: Hx.vKosong, spot: Hx.spot, antri: Hx.antri, pass: Hx.pass,
+    prodHauler: f.ph, prodLoader: f.pl, haulerBulat: f.nH, jamTersedia: s.jamT[0], PA: s.pa, UA: s.ua, jamRusak: s.jamT[0] * (1 - s.pa), volume: m.obT,
+    tarif: s.tarifOB, overheadPct: s.ohd, pajakPct: s.pph, obTotal: m.obT, bbTotal: m.bbT, srAvg: m.sr, vol1: cb ? r.bbB : r.ob, plOB: f.pl, jamEf1: r.jam,
+    nL1: cb ? r.nLb : r.nLo, nH1: cb ? r.nHb : r.nHo, perBcmOB: m.perBcmOB, perTonBB: m.perTonBB };
+}
+function warnings(s) {
+  const w = [], m = model(s), mx = (k) => Math.max(...m.rows.map((r) => r[k]));
+  if (s.pa > 1 || s.pa <= 0) w.push("PA harus 0-100%."); if (s.ua > 1 || s.ua <= 0) w.push("UA harus 0-100%.");
+  if (s.L.ff > 1 || s.Lb.ff > 1) w.push("Fill Factor loader > 1 tidak wajar."); if (s.L.sf > 1 || s.Lb.sf > 1) w.push("Swell factor > 1 tidak wajar.");
+  if (s.kurs <= 0 || s.solar <= 0) w.push("Kurs / harga solar harus > 0.");
+  if (s.srAuto && s.sr <= 0) w.push("Strip ratio harus > 0.");
+  if (m.sr > 15) w.push("Strip ratio rata-rata " + fmt(m.sr, 2) + " bcm/ton tinggi: cek mine plan.");
+  [["Lo", "nLo", "loader OB"], ["Ho", "nHo", "hauler OB"], ["Lb", "nLb", "loader batubara"], ["Hb", "nHb", "hauler batubara"]].forEach(([o, k, n]) => { if (s.own[o] > 0 && mx(k) < Infinity && mx(k) > s.own[o]) w.push(`Unit ${n} dimiliki ${s.own[o]}, kebutuhan puncak ${mx(k)}.`); });
+  if (m.gp < 0) w.push("Gross profit tahunan NEGATIF: biaya > revenue pada input saat ini.");
+  if (m.f.mf > 1.3 || m.fb.mf > 1.3) w.push("Match factor > 1,3: hauler terlalu banyak (antri).");
+  return w;
+}
+const R = (k, v, w = "H") => `<b class="num" data-f="${k}" data-w="${w}">${v}</b>`;
+const inp = (l, p, st = "any") => { const v = p.split(".").reduce((o, k) => o[k], S); return `<label>${l}<input type="number" step="${st}" data-p="${p}" value="${v}"></label>`; };
+const tbl = (h, r) => `<div class="sc"><table><tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr>${r.map((x) => `<tr>${x.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+function bars(lab, ser, col) {
+  const all = ser.flat(), mx = Math.max(1, ...all), mn = Math.min(0, ...all), W = Math.max(320, lab.length * 38), Hh = 150, y = (v) => 10 + (mx - v) / (mx - mn || 1) * Hh, bw = 30 / ser.length;
+  let o = `<svg viewBox="0 0 ${W} ${Hh + 30}" width="${W}">`;
+  lab.forEach((l, i) => { ser.forEach((s, j) => { const v = s[i], t = y(Math.max(v, 0)), h = Math.abs(y(v) - y(0)); o += `<rect x="${i * 38 + 4 + j * bw}" y="${t}" width="${bw - 1}" height="${h}" fill="${col[j]}"/>`; });
+    o += `<text x="${i * 38 + 4}" y="${Hh + 24}" font-size="9">${l}</text>`; });
+  return o + "</svg>";
+}
+const m0 = () => model(S);
+const TABS = ["00 Panduan", "01 Dasar Proyek", "02 Produksi", "03 Biaya Alat", "04 Biaya Aktivitas", "05 Finansial", "06 Approval", "07 Kontrol"];
+let tab = 0;
+const V = [
+  () => `<section><h2>Panduan 7 Fase</h2><p>Alur: 01 Dasar → 02 Produksi → 03 Biaya Alat → 04 Aktivitas → 05 Finansial → 06 Approval → 07 Kontrol. Semua angka hasil <b>bisa diklik</b> (garis putus oranye) untuk melihat asal rumus, alasan, asal angka, dan contoh hitungan. Input otomatis tersimpan (LocalStorage).</p><p class="note">Default kurs = JISDOR 11 Des 2026 dan solar = Dexlite Pertamina Des 2026 dari data_biaya.js (Excel lama: 16.000 dan 13.500). Harga alat, solar alat, ban, gaji operator, overhead 5% dan tarif kontrak masih nilai contoh Excel/asumsi: ganti dengan data site. Dua armada: overburden dan batubara (masing-masing loader + hauler). Tiap bulan jumlah unit dan fleet dihitung dari target OB, target batubara (ton ÷ densitas), dan jam efektif.</p>
+   <button data-act="xlsx">Export Excel</button> <button data-act="pdf">Export PDF</button> <label>Import Excel<input type="file" id="imp" accept=".xlsx"></label> <button data-act="reset">Reset ke Contoh</button></section>`,
+  () => `<section><h2>01 Dasar Proyek</h2><div class="g">${["kurs", "solar", "bunga", "pel", "margin", "pph", "ohd", "fixed", "tarifOB", "tarifBB", "dens", "densBB"].map((k) => inp({ kurs: "Kurs Rp/USD", solar: "Solar Rp/liter", bunga: "Bunga/thn", pel: "Pelumas % solar", margin: "Margin sewa", pph: "PPh badan", ohd: "Overhead % revenue", fixed: "Fixed cost Rp/bln", tarifOB: "Tarif OB Rp/bcm", tarifBB: "Tarif batubara Rp/ton", dens: "Densitas OB t/bcm", densBB: "Densitas batubara" }[k], k)).join("")}</div></section>
+   <section><h2>Stripping Ratio</h2><div class="g">${inp("SR (bcm OB per ton batubara)", "sr")}<label>Mode<span><input type="checkbox" data-chk="srAuto" ${S.srAuto ? "checked" : ""}> OB = batubara x SR</span></label></div><p class="note">SR rata-rata saat ini: ${R("stripping", fmt(model(S).sr, 2))} bcm/ton. Mode otomatis: target OB per bulan mengikuti target batubara x SR; mode manual: SR dihitung dari OB ÷ batubara.</p></section>
+   <section><h2>Kalender & target 12 bulan</h2>${tbl(["Parameter", ...Array.from({ length: 12 }, (_, i) => "B" + (i + 1))], [["Jam tersedia", ...S.jamT.map((v, i) => `<input type=number data-p="jamT.${i}" value=${v}>`)], ["Target OB (bcm)", ...S.ob.map((v, i) => (S.srAuto ? fmt(obAt(S, i)) : `<input type=number data-p="ob.${i}" value=${v}>`))], ["Target batubara (ton)", ...S.bb.map((v, i) => `<input type=number data-p="bb.${i}" value=${v}>`)], ["Strip ratio (bcm/ton)", ...S.bb.map((v, i) => fmt(bagi(obAt(S, i), v), 2))]])}</section>`,
+  () => { const m = model(S), f = m.f, fb = m.fb, db = DB(), ms = [...new Set(db.map((a) => a.merk))], mod = db.filter((a) => a.merk === S.H.merk), pc = (v) => fmt(v * 100, 1) + "%";
+    return `<section><h2>02 Produksi — Armada Overburden: Hauler</h2><div class="g"><label>Merk<select data-act="merk">${ms.map((x) => `<option ${x == S.H.merk ? "selected" : ""}>${x}</option>`).join("")}</select></label><label>Model<select data-act="model">${mod.map((a) => `<option ${a.model == S.H.model ? "selected" : ""}>${a.model}</option>`).join("")}</select></label>${["ton", "m3", "sf", "jarak", "vIsi", "vKosong", "spot", "antri", "pass"].map((k) => inp("OB hauler " + k, "H." + k)).join("")}</div><button data-act="baru">Tambah Alat Baru</button></section>
+    <section><h2>Loader OB & parameter umum</h2><div class="g">${["bucket", "ff", "sf", "ct"].map((k) => inp("OB loader " + k, "L." + k)).join("")}${["pa", "ua", "ef"].map((k) => inp(k.toUpperCase(), k)).join("")}</div></section>
+    <section><h2>Armada Batubara (loader + hauler)</h2><div class="g">${["bucket", "ff", "sf", "ct"].map((k) => inp("BB loader " + k, "Lb." + k)).join("")}${["ton", "m3", "sf", "jarak", "vIsi", "vKosong", "spot", "antri", "pass"].map((k) => inp("BB hauler " + k, "Hb." + k)).join("")}</div>
+    <h3>Unit dimiliki (0 = tidak dibatasi)</h3><div class="g">${[["Lo", "Loader OB"], ["Ho", "Hauler OB"], ["Lb", "Loader batubara"], ["Hb", "Hauler batubara"]].map((x) => inp(x[1], "own." + x[0])).join("")}</div></section>
+    <section><h2>Produktivitas & Fleet Matching</h2>${tbl(["Parameter", "Overburden", "Batubara"], [["Produktivitas loader bcm/jam", R("prodLoader", fmt(f.pl, 2), "L"), R("prodLoader", fmt(fb.pl, 2), "Lb")], ["Payload hauler bcm", fmt(f.pay, 2), fmt(fb.pay, 2)], ["Cycle time hauler menit", R("cycleTime", fmt(f.cyc, 2)), R("cycleTime", fmt(fb.cyc, 2), "Hb")], ["Produktivitas hauler bcm/jam", R("prodHauler", fmt(f.ph, 2)), R("prodHauler", fmt(fb.ph, 2), "Hb")], ["Hauler ideal per loader", R("fleetMatching", fmt(f.ideal, 2)), R("fleetMatching", fmt(fb.ideal, 2), "Hb")], ["Hauler per loader (bulat) / MF", f.nH + " / " + fmt(f.mf, 2), fb.nH + " / " + fmt(fb.mf, 2)]])}</section>
+    <section><h2>Kebutuhan Alat & Fleet di Pit (sesuai target OB, batubara, dan jam efektif)</h2>${tbl(["Bln", "Jam ef.", "OB bcm", "Batubara ton", "SR", "Loader OB", "Hauler OB", "Fleet OB", "Beban loader OB", "Loader BB", "Hauler BB", "Fleet BB", "Beban loader BB", "Total alat"],
+      m.rows.map((r) => [r.m, fmt(r.jam, 1), fmt(r.ob), fmt(r.bb), R("stripping", fmt(r.sr, 2)), R("kebutuhanUnit", r.nLo), R("kebutuhanUnit", r.nHo), R("fleetPit", r.fO.fleet + " x " + r.fO.hauler_per_fleet + " HD"), pc(r.uLo), R("kebutuhanUnit", r.nLb, "Lb"), R("kebutuhanUnit", r.nHb, "Hb"), R("fleetPit", r.fB.fleet + " x " + r.fB.hauler_per_fleet + " HD", "Hb"), pc(r.uLb), r.nLo + r.nHo + r.nLb + r.nHb]))}
+      <p class="note">Fleet = jumlah loader; "a x b HD" = a fleet dengan b hauler per fleet. Beban loader = volume ÷ kemampuan unit terpasang (mendekati 100% = pas, rendah = alat kebanyakan karena pembulatan). Puncak: loader OB ${Math.max(...m.rows.map((r) => r.nLo))}, hauler OB ${Math.max(...m.rows.map((r) => r.nHo))}, loader BB ${Math.max(...m.rows.map((r) => r.nLb))}, hauler BB ${Math.max(...m.rows.map((r) => r.nHb))} unit. Alat support (dozer, grader, water truck, pompa) belum dihitung.</p></section>
+    <section><h2>Bandingkan Alat (pilih 2-3)</h2><div class="g">${db.map((a, i) => `<label><span><input type=checkbox data-cmp="${i}" ${S.cmp.includes(i) ? "checked" : ""}> ${a.merk} ${a.model}</span></label>`).join("")}</div>${(() => { const r = S.cmp.map((i) => compare(S, db[i])).filter(Boolean); if (r.length < 2) return "<p class=note>Pilih minimal 2 alat.</p>"; const mn = Math.min(...r.map((x) => x.perBcm)); return tbl(["Alat", "Produktivitas bcm/jam", "Biaya/jam", "Biaya/bcm", "Solar L/bcm", ""], r.map((x) => [x.nama, fmt(x.ph, 1), rp(x.tot), rp(x.perBcm), fmt(x.solarBcm, 3), (x.perBcm === mn ? "✔ paling murah" : "") + (x.dummy ? " (harga/solar contoh)" : "")])); })()}</section>`; },
+  () => { const U = [["L", "Loader OB"], ["H", "Hauler OB"], ["Lb", "Loader batubara"], ["Hb", "Hauler batubara"]], C = { L: m0().cL, H: m0().cH, Lb: m0().cLb, Hb: m0().cHb }, rows = [["Depresiasi", "depresiasi", "d"], ["Bunga", "bunga", "b"], ["Asuransi", "asuransi", "as"], ["Total owning", "totalOwning", "own"], ["Solar", "solar", "so"], ["Pelumas", "pelumas", "pl"], ["Ban", "ban", "bn"], ["Perbaikan", "perbaikan", "rep"], ["Operator", "operator", "op"], ["Total operating", "totalOperating", "opr"], ["Total/jam", "totalOperating", "tot"], ["Tarif sewa", "tarifSewa", "sewa"]];
+    return `<section><h2>03 Biaya Alat (Rp/jam)</h2>${tbl(["Komponen", ...U.map((u) => u[1])], rows.map((r) => [r[0], ...U.map((u) => R(r[1], rp(C[u[0]][r[2]]), u[0]))]))}</section><section><h2>Parameter biaya</h2>${U.map((u) => `<h3>${u[1]}</h3><div class="g">${["harga", "umur", "jam", "sisa", "asr", "lph", "nBan", "hBan", "uBan", "fRep", "gaji", "nOpr"].map((k) => inp(u[1] + " " + k, u[0] + "." + k)).join("")}</div>`).join("")}</section>`; },
+  () => { const m = model(S), pendTon = S.tarifBB + m.sr * S.tarifOB; return `<section><h2>04 Biaya Aktivitas</h2>${tbl(["Komponen", "Nilai", "Satuan"], [["Strip ratio rata-rata", R("stripping", fmt(m.sr, 2)), "bcm/ton"], ["Biaya overburden (alat)", rp(m.perBcmOB), "Rp/bcm"], ["Biaya penambangan batubara (alat)", rp(m.perTonBB), "Rp/ton"], ["Biaya batubara termasuk beban OB (SR x biaya OB)", R("biayaTonBB", rp(m.perTonFull)), "Rp/ton"], ["Pendapatan per ton batubara termasuk OB (tarif BB + SR x tarif OB)", rp(pendTon), "Rp/ton"], ["Total sistem per bcm (termasuk fixed)", R("biayaPerBcm", rp(m.perBcm)), "Rp/bcm"], ["Solar", R("solarPerBcm", fmt(m.solarBcm, 3)), "liter/bcm"]])}<p class="note">Biaya per ton batubara termasuk OB dibandingkan dengan pendapatan per ton pada baris di bawahnya: selisihnya adalah margin per ton batubara sebelum overhead dan pajak.</p></section><section><h2>Simulasi What-If</h2><label>Solar naik <span id=v1>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><label>PA turun <span id=v2>0</span> poin<input type=range min=0 max=20 value=0 data-wi></label><label>Kurs naik <span id=v3>0</span>%<input type=range min=-20 max=30 value=0 data-wi></label><label>Strip ratio naik <span id=v4>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><div id=wi></div></section>`; },
+  () => { const m = model(S); return `<section><h2>05 Finansial</h2>${tbl(["Bln", "Revenue", "Biaya", "Gross Profit", "Overhead", "Pajak", "Laba Bersih"], [...m.rows.map((r) => [r.m, rp(r.rev), rp(r.biaya), rp(r.gp), rp(r.oh), rp(r.tax), rp(r.ln)]), ["Total", R("revenue", rp(m.rev)), rp(m.biaya), R("grossProfit", rp(m.gp)), R("overhead", rp(m.rows.reduce((a, r) => a + r.oh, 0))), R("pajak", rp(m.rows.reduce((a, r) => a + r.tax, 0))), R("labaBersih", rp(m.ln))]])}<h3>Revenue (oranye) vs Biaya (hitam), Rp</h3>${bars(m.rows.map((r) => "B" + r.m), [m.rows.map((r) => r.rev), m.rows.map((r) => r.biaya)], ["#f57c00", "#111"])}<h3>Biaya per bcm</h3>${bars(["Biaya/bcm", "Tarif OB"], [[m.perBcm, S.tarifOB]], ["#f57c00"])}</section>`; },
+  () => { const w = warnings(S), ok = !w.length; return `<section><h2>06 Approval</h2>${w.length ? w.map((x) => `<p class="neg">✖ ${x}</p>`).join("") : "<p>✔ Validasi lolos.</p>"}<p>Project Manager: <b>${S.appr.pm ? "Disetujui" : "Belum"}</b> <button data-act="pm">Toggle PM</button></p><p>Head Office: <b>${S.appr.ho ? "Disetujui" : "Belum"}</b> <button data-act="ho">Toggle HO</button></p><h3>Status Master Budget: ${ok && S.appr.pm && S.appr.ho ? "✔ SIAP DIKUNCI" : "BELUM"}</h3></section>`; },
+  () => { const m = model(S), b = { unit: m.nHavg, jam: m.jamAvg, PA: S.pa, UA: S.ua, prod: m.f.ph }, a = { unit: S.ak.unit, jam: m.jamAvg, PA: S.ak.pa, UA: S.ak.ua, prod: S.ak.prod }, ob = (x) => x.unit * x.jam * x.PA * x.UA * x.prod, wf = FM.waterfall.fn(b, a), lain = S.ak.total ? S.ak.total - ob(a) : 0;
+    return `<section><h2>07 Kontrol (Aktual vs Budget, produksi hauler bcm/bulan)</h2><div class="g">${inp("Unit aktual", "ak.unit")}${inp("PA aktual", "ak.pa")}${inp("UA aktual", "ak.ua")}${inp("Produktivitas aktual bcm/jam", "ak.prod")}${inp("Total aktual bcm (opsional)", "ak.total")}</div>${tbl(["Efek", "bcm/bulan"], [["Budget", fmt(ob(b))], ...wf.map((r) => [{ unit: "Jumlah unit", PA: "PA", UA: "UA", prod: "Produktivitas" }[r[0]], R("waterfall", fmt(r[1]))]), ["Lainnya", fmt(lain)], ["Aktual", fmt(S.ak.total || ob(a))]])}${bars(["Unit", "PA", "UA", "Prod", "Lainnya"], [[...wf.map((r) => r[1]), lain]], ["#f57c00"])}</section>`; }
+];
+function render() {
+  document.getElementById("tabs").innerHTML = TABS.map((t, i) => `<button class="${i == tab ? "on" : ""}" data-tab="${i}">${t}</button>`).join("");
+  document.getElementById("view").innerHTML = V[tab]();
+  document.getElementById("warn").innerHTML = warnings(S).map((x) => `<div>⚠ ${x}</div>`).join("");
+}
+function pop(t) { const p = document.getElementById("pop"); p.innerHTML = `<article>${t}<br><br><button data-act="tutup">Tutup</button></article>`; p.hidden = false; }
+function explain(k, w) { const f = FM[k]; if (!f) return; const c = ctx(S, w || "H");
+  pop(`<b>${f.nama}</b>\n\n<b>Asal rumus:</b> ${f.rumus_teks}\n(kode: ${f.rumus_kode})\n\n<b>Alasan:</b> ${f.alasan}\n\n<b>Asal angka:</b> ${f.asal_angka}\n\n<b>Contoh (angka Anda):</b>\n${f.contoh_perhitungan(c)}\n\n<b>Referensi:</b> ${f.referensi}`); }
+function flat(o, p = "", out = {}) { for (const k in o) { const v = o[k], q = p ? p + "." + k : k; if (v && typeof v === "object") flat(v, q, out); else out[q] = v; } return out; }
+function setP(p, v) { const k = p.split("."); let o = S; for (let i = 0; i < k.length - 1; i++) o = o[k[i]]; o[k[k.length - 1]] = v; }
+function whatIf() {
+  const g = (i) => +document.querySelectorAll("[data-wi]")[i].value, s2 = J(S); [1, 2, 3, 4].forEach((n, i) => (document.getElementById("v" + n).textContent = g(i)));
+  s2.solar *= 1 + g(0) / 100; s2.pa = Math.max(0.01, s2.pa - g(1) / 100); s2.kurs *= 1 + g(2) / 100; s2.ob = s2.ob.map((v) => v * (1 + g(3) / 100)); s2.sr *= 1 + g(3) / 100;
+  const a = model(S), b = model(s2), u = (m) => m.rows.reduce((x, r) => Math.max(x, r.nLo + r.nHo + r.nLb + r.nHb), 0);
+  document.getElementById("wi").innerHTML = tbl(["", "Awal", "Skenario", "Selisih"], [["Biaya per bcm", rp(a.perBcm), rp(b.perBcm), rp(b.perBcm - a.perBcm)], ["Biaya per ton batubara termasuk OB", rp(a.perTonFull), rp(b.perTonFull), rp(b.perTonFull - a.perTonFull)], ["Gross profit", rp(a.gp), rp(b.gp), rp(b.gp - a.gp)], ["Total alat puncak (unit)", u(a), u(b), u(b) - u(a)]]) +
+    `<p class="note">Kenapa berubah: solar & pelumas naik ikut harga solar; kurs menaikkan depresiasi, bunga, asuransi dan ban (harga dalam USD); PA turun mengurangi jam efektif sehingga unit bertambah; SR naik menambah volume OB (jumlah alat dan biaya naik) dan membebani tiap ton batubara.</p>`;
+}
+function init() {
+  document.addEventListener("click", (e) => { const t = e.target, d = t.dataset;
+    if (d.tab) { tab = +d.tab; render(); } else if (d.f) explain(d.f, d.w);
+    else if (d.act === "tutup") document.getElementById("pop").hidden = true;
+    else if (d.act === "reset") { S = J(DEF); save(); render(); }
+    else if (d.act === "pm" || d.act === "ho") { S.appr[d.act] = !S.appr[d.act]; save(); render(); }
+    else if (d.act === "pdf") window.print();
+    else if (d.act === "baru") { const merk = prompt("Merk:"), mod = prompt("Model:"), ton = +prompt("Kapasitas bak (ton):"), m3 = +prompt("Volume bak heaped (m3):"); if (merk && mod) { S.baru.push({ merk, model: mod, jenis: "Hauler/Dump Truck", kapasitas_bak_ton: ton || null, kapasitas_bak_m3: m3 || null, konsumsi_solar_lph: null, harga_baru_usd: null }); save(); render(); } }
+    else if (d.act === "xlsx") { const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(Object.entries(flat(S))), "Input");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(model(S).rows), "Hasil"); XLSX.writeFile(wb, "Budget_Site_Tambang.xlsx"); }
+    else if (t.id === "btnTanya") pop(tanyaBebas(document.getElementById("tanya").value, ctx(S, "H")).replace(/</g, "&lt;"));
+  });
+  document.addEventListener("change", (e) => { const t = e.target, d = t.dataset;
+    if (d.chk) { S[d.chk] = t.checked; save(); render(); } else if (d.p) { setP(d.p, parseFloat(t.value) || 0); save(); render(); }
+    else if (d.act === "merk") { S.H.merk = t.value; S.H.model = DB().find((a) => a.merk == t.value).model; fillH(); save(); render(); }
+    else if (d.act === "model") { S.H.model = t.value; fillH(); save(); render(); }
+    else if (d.cmp) { const i = +d.cmp; S.cmp = t.checked ? [...S.cmp, i].slice(-3) : S.cmp.filter((x) => x !== i); save(); render(); }
+    else if (t.id === "imp") { const r = new FileReader(); r.onload = (ev) => { const ws = XLSX.read(ev.target.result, { type: "array" }); XLSX.utils.sheet_to_json(ws.Sheets["Input"], { header: 1 }).forEach(([k, v]) => { try { if (typeof v === "number") setP(k, v); } catch (x) {} }); save(); render(); }; r.readAsArrayBuffer(t.files[0]); } });
+  document.addEventListener("input", (e) => { if (e.target.dataset.wi !== undefined) whatIf(); });
+  render();
+}
+function fillH() { const a = cariAlat(S.H.merk, S.H.model) || S.baru.find((x) => x.merk == S.H.merk && x.model == S.H.model); if (a) { if (a.kapasitas_bak_ton) S.H.ton = a.kapasitas_bak_ton; if (a.kapasitas_bak_m3) S.H.m3 = a.kapasitas_bak_m3; if (a.konsumsi_solar_lph) S.H.lph = a.konsumsi_solar_lph; if (a.harga_baru_usd) S.H.harga = a.harga_baru_usd; } }
+if (typeof document !== "undefined" && document.getElementById("view")) init();
+if (typeof module !== "undefined") module.exports = { model, cost, fleet, S, warnings };
