@@ -9,7 +9,7 @@ Cara pakai di Colab: upload budget.py, lalu jalankan:
     %run budget.py
 atau salin seluruh isi ke satu sel dan jalankan.
 """
-import math
+import math, json, os
 
 
 def bagi(a, b):
@@ -290,6 +290,54 @@ def biaya_per_bcm_sistem(kurs=KURS, harga_solar=SOLAR, pa_=0.9, ua_=0.85, tarif_
                 gross_per_bcm=tarif_ob - bpb)
 
 
+# ----------------------------------------------------- DATA RISET (data_alat.js, data_biaya.js)
+def _muat_js(nama_file, var):
+    """Baca array JSON dari file JS data (format: const VAR = [...];). Mengembalikan None jika file tidak ada.
+    Di Colab: upload data_alat.js dan data_biaya.js ke folder yang sama dengan budget.py."""
+    try:
+        folder = os.path.dirname(os.path.abspath(__file__))
+    except NameError:
+        folder = os.getcwd()
+    p = os.path.join(folder, nama_file)
+    if not os.path.exists(p):
+        return None
+    t = open(p, encoding="utf-8").read()
+    i = t.index("[", t.index("const " + var))
+    return json.loads(t[i:t.rindex("]") + 1])
+
+
+def nilai_biaya(key, default=None):
+    """Ambil nilai item biaya dari data_biaya.js berdasarkan key (contoh: 'kurs', 'solar_industri'). Nilai persen apa adanya (12 = 12%)."""
+    for b in _muat_js("data_biaya.js", "DATA_BIAYA") or []:
+        if b["key"] == key and b["nilai"] is not None:
+            return b["nilai"]
+    return default
+
+
+def cari_alat(merk, model):
+    """Cari satu alat di data_alat.js (124 model riset, status ESTIMASI kecuali spek CAT 777/785/789)."""
+    for a in _muat_js("data_alat.js", "DATA_ALAT") or []:
+        if a["merk"].lower() == merk.lower() and a["model"].lower() == str(model).lower():
+            return a
+    return None
+
+
+def biaya_alat_db(merk, model, kurs=None, harga_solar=None):
+    """Biaya per jam sebuah alat dari data_alat.js. Harga memakai harga_baru_usd, jika kosong harga_contoh_usd (CONTOH Excel);
+    harga ban kosong dipakai contoh 7.500 USD. Kembalikan dict biaya + penanda 'dummy' bila harga contoh dipakai."""
+    a = cari_alat(merk, model)
+    if not a:
+        return None
+    kurs = kurs or nilai_biaya("kurs", KURS)
+    harga_solar = harga_solar or nilai_biaya("solar_industri", SOLAR)
+    e = dict(harga=a["harga_baru_usd"] or a["harga_contoh_usd"], umur=a["umur_ekonomis_tahun"], jam=a["jam_per_tahun"], sisa=0.2, bunga=0.08, asr=0.02,
+             lph=a["solar_l_per_jam"], n_ban=a["jumlah_ban"] or 0, h_ban=a["harga_ban_usd"] or (7500 if a["jumlah_ban"] else 0),
+             u_ban=a["umur_ban_jam"] or 4000, f_rep=0.9, gaji=a["gaji_operator_bln"] or 12000000, n_opr=2)
+    r = biaya_alat_per_jam(e, kurs, harga_solar)
+    r["dummy"] = a["harga_baru_usd"] is None
+    return r
+
+
 # ===================================================================== TANYA RUMUS
 _DAFTAR = {"depresiasi": depresiasi, "bunga": bunga, "asuransi": asuransi, "solar": solar, "pelumas": pelumas,
            "ban": ban, "perbaikan": perbaikan, "operator": operator, "total_owning": total_owning,
@@ -336,5 +384,12 @@ if __name__ == "__main__":
     uji_solar_naik(0.10)
     print("\n== Kebutuhan alat bulan 1 (OB 520.000 bcm, batubara 100.000 ton, jam efektif 413,1) ==")
     print(kebutuhan_alat(520000, 100000, jam_efektif(540, 0.9, 0.85)))
+    print("\n== Data riset (butuh data_alat.js & data_biaya.js di folder yang sama) ==")
+    k, sl = nilai_biaya("kurs"), nilai_biaya("solar_industri")
+    if k:
+        r = biaya_alat_db("Caterpillar", "777", k, sl)
+        print(f"Kurs {rp(k)} | solar industri {rp(sl)} | CAT 777: total {rp(r['total'])}/jam (harga contoh: {r['dummy']})")
+    else:
+        print("File data tidak ditemukan; lewati.")
     print("\n== Tanya rumus ==")
     tanya_rumus("ban")

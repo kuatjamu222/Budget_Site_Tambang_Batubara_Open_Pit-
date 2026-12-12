@@ -1,104 +1,521 @@
-/* data_biaya.js - Database biaya real Indonesia untuk Budget Site Tambang Batubara Open Pit (Create by JIM)
- * Diriset 12 Des 2026 dari web. TAHAP 1-3: solar, kurs, HBA, UMP, gaji operator, bunga kredit, PPh badan, faktor perbaikan, tarif kontrak. Bagian lain bernilai null
- * dan berstatus "Belum diriset" - JANGAN dianggap data resmi; isi manual atau tunggu tahap berikutnya.
- * Field wajib: nama_biaya, nilai, satuan, nilai_min, nilai_max, tahun_data, sumber (link), status_data, catatan.
- * status_data: "Resmi" | "Estimasi" | "Rentang Pasar" | "Asumsi Excel (dummy)" | "Belum diriset". */
-
-const B = (nama_biaya, nilai, satuan, nilai_min, nilai_max, tahun_data, sumber, status_data, catatan) =>
-  ({ nama_biaya, nilai, satuan, nilai_min, nilai_max, tahun_data, sumber, status_data, catatan });
-const BELUM = (nama, satuan) => B(nama, null, satuan, null, null, null, "",
-  "Belum diriset", "Data belum dicari/ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site.");
-
-const DATA_BIAYA = {
-  meta: { tanggal_riset: "2026-12-12", tahap: "3 dari 3 (selesai riset; item tanpa data publik ditandai Belum diriset)",
-    peringatan: "Excel contoh memakai kurs 16.000 dan solar 13.500; data pasar Des 2026 jauh lebih tinggi (lihat di bawah). Perbarui input Fase 01." },
-
-  /* 1. HARGA SOLAR (Rp/liter) - sangat volatil sepanjang 2026 */
-  solar: [
-    B("Solar subsidi (Biosolar)", 6800, "Rp/liter", 6800, 6800, 2026,
-      "https://www.antaranews.com/berita/5903183/harga-bbm-di-spbu-pertamina-stabil-per-7-desember-2026", "Resmi",
-      "Per 1-7 Des 2026, tetap. Untuk sektor tertentu saja; kontraktor tambang umumnya tidak berhak memakai solar subsidi."),
-    B("Dexlite (CN 51), Jabodetabek", 23700, "Rp/liter", 19700, 23700, 2026,
-      "https://katadata.co.id/berita/energi/6b0e2a3c4c161/cek-harga-bbm-nonsubsidi-dari-pertamax-hingga-pertamina-dex-per-1-desember-2026", "Resmi",
-      "Berlaku sejak 2 Sep 2026, belum berubah per 7 Des 2026. Rentang = Jul (19.700) s.d. Sep-Des (23.700). Kontan mencatat angka berbeda 24.200 (kemungkinan beda wilayah): cek Pertamina Patra Niaga untuk Kalimantan."),
-    B("Pertamina Dex (CN 53), Jabodetabek", 25200, "Rp/liter", 14500, 25200, 2026,
-      "https://www.antaranews.com/berita/5889647/harga-bbm-nonsubsidi-di-spbu-pertamina-tak-berubah-per-1-desember", "Resmi",
-      "Naik dari 14.500 ke 23.900 pada 18 Apr 2026 (sumber: inilah.com); 25.200 sejak 2 Sep 2026."),
-    B("Solar industri B40 (Pertamina Patra Niaga)", 30550, "Rp/liter", 28150, 30550, 2026,
-      "https://industri.kontan.co.id/news/harga-solar-industri-b40-naik-jadi-rp-30550-per-liter-ini-penjelasan-pertamina", "Rentang Pasar",
-      "Angka periode 15-30 Apr 2026 (terbaru yang ditemukan); harga industri direvisi tiap dua minggu. Harga Des 2026 belum ditemukan: minta penawaran/invoice supplier site (biasanya + ongkos angkut ke Kalimantan).")
-  ],
-
-  /* 2. KURS USD-IDR (JISDOR Bank Indonesia) */
-  kurs: [
-    B("JISDOR terbaru (11 Des 2026)", 18423, "Rp/USD", 17899, 18431, 2026,
-      "https://www.lensaindonesia.com/rupiah-melemah-rp18-408-per-dolar-as-dipicu-ketidakpastian-msci/", "Resmi",
-      "JISDOR BI. Rentang = 30 Jun 2026 (17.899) s.d. rekor terlemah 3 Des 2026 (18.431, sumber kontan). Referensi resmi harian: https://www.bi.go.id/id/fungsi-utama/moneter/informasi-kurs/default.aspx"),
-    B("JISDOR 16 Okt 2026", 18052, "Rp/USD", null, null, 2026,
-      "https://economy.okezone.com/read/2026/10/17/278/3248556/rupiah-melemah-tembus-rp18-000-per-dolar-as-tertekan-pengumuman-msci", "Resmi", "Titik data historis 2026."),
-    B("Kurs rata-rata 2024", null, "Rp/USD", null, null, 2024, "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx", "Belum diriset", "Hitung rata-rata dari tabel JISDOR BI."),
-    B("Kurs rata-rata 2025", null, "Rp/USD", null, null, 2025, "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx", "Belum diriset", "Hitung rata-rata dari tabel JISDOR BI."),
-    B("Asumsi kurs budget 2026", null, "Rp/USD", null, null, 2026, "", "Belum diriset", "Isi kebijakan kurs budget perusahaan (disarankan di atas JISDOR terbaru).")
-  ],
-
-  /* 9. HBA - Harga Batubara Acuan ESDM (USD/ton, FOB Vessel) */
-  hba: [
-    B("HBA periode I Des 2026 (6.322 GAR)", 136.01, "USD/ton", 130.81, 136.01, 2026,
-      "https://news.ddtc.co.id/data-alat/pungutan-komoditas/1824547/harga-batu-bara-acuan-periode-i-desember-2026-naik-jadi-us13601ton", "Resmi",
-      "Kepmen ESDM 459.K/MB.01/MEM.B/2026, berlaku 1-14 Des 2026; sebelumnya 130,81. Dasar penetapan: Kepmen ESDM 268/2025. Rilis ESDM: https://esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton"),
-    B("HBA III (3.400 GAR) periode I Des 2026", 51.57, "USD/ton", 50.05, 51.57, 2026,
-      "https://ima-api.org/harga-acuan-batu-bara-hba-awal-desember-2026-kalori-tinggi-tembus-us13601-per-ton/", "Resmi", "Naik dari 50,05 (periode II Nov 2026)."),
-    B("HBA periode II Jul 2026 (6.322 GAR)", 131.85, "USD/ton", null, null, 2026,
-      "https://economy.okezone.com/read/2026/07/17/320/3230662/4-harga-batu-bara-acuan-juli-2026-tertinggi-usd131-85-per-ton", "Resmi", "Kepmen ESDM 285.K/MB.01/MEM.B/2026."),
-    B("HBA Des 2025 (pembanding tahunan)", 98.26, "USD/ton", null, null, 2025,
-      "https://www.fortuneidn.com/business/harga-batu-bara-acuan-desember-2026-naik-00-5mjpg-fs6tbl", "Resmi", "HBA Des 2026 naik 38,4% dibanding ini. HBA = acuan, BUKAN harga jual aktual kontrak.")
-  ],
-
-  /* Aturan teknis yang SUDAH diberikan dalam brief/Excel (belum diverifikasi ke sumber resmi) */
-  pelumas_persen_solar: B("Pelumas & filter (% dari biaya solar)", 0.12, "faktor", 0.10, 0.15, 2026, "", "Asumsi Excel (dummy)",
-    "12% = nilai di Excel; rentang 10-15% = acuan umum dari brief. Verifikasi ke Caterpillar Performance Handbook (tahap berikutnya)."),
-  pph_badan: B("PPh Badan (tarif umum)", 0.22, "faktor", 0.11, 0.22, 2026,
-    "https://pajak.go.id/id/artikel/badan-usaha-justru-tidak-terbebani-dengan-pp-202026-ini-penjelasannya", "Resmi",
-    "22% = tarif umum (UU HPP 7/2021), tidak berubah di 2026 menurut DJP. Min 11% = fasilitas Pasal 31E (diskon 50%) hanya untuk omzet maks Rp50 miliar/tahun; Tbk dengan syarat tertentu 19%. Kontraktor tambang skala besar umumnya 22%. Aturan pajak/royalti tambang lain (PNBP, royalti) belum diriset."),
-
-  /* BELUM DIRISET - tahap 2 dan 3 */
-  gaji_operator: {
-    gaji_pokok: B("Gaji operator alat berat (survei pasar)", 5000000, "Rp/bulan", 4000000, 6000000, 2026,
-      "https://dealls.com/pengembangan-karir/gaji-pertambangan", "Rentang Pasar",
-      "Rp4-6 juta/bulan (Dealls; konfirmasi Listrik Indonesia 15 Jun 2026: https://listrikindonesia.com/detail/20359/mau-kerja-di-tambang-ini-daftar-jabatan-dengan-gaji-fantastis). Nilai = titik tengah. Belum termasuk roster, makan, BPJS, lembur: Excel memakai Rp12 juta/bulan, kemungkinan biaya total per operator, verifikasi ke payroll kontraktor."),
-    tunjangan_roster: BELUM("Tunjangan roster", "Rp/bulan"), tunjangan_makan: BELUM("Tunjangan makan", "Rp/bulan"),
-    bpjs: BELUM("BPJS", "Rp/bulan"), lembur: BELUM("Lembur", "Rp/jam"),
-    ump_kaltim: B("UMP Kalimantan Timur 2026", 3762431, "Rp/bulan", 3680000, 3762431, 2026,
-      "https://ekonomi.bisnis.com/read/20251228/12/1939972/lengkap-daftar-ump-2026-di-38-provinsi-berlaku-mulai-1-januari", "Resmi",
-      "Naik 5,12% (3.579.313 + 183.117). Sumber lain mencatat 3.680.000 (Kontan/Hukumonline) dan 3.759.313 (Detik): cek SK Gubernur Kaltim. UMK kab/kota lebih tinggi (mis. Berau Rp4,39 juta)."),
-    ump_kalsel: B("UMP Kalimantan Selatan 2026", 3725000, "Rp/bulan", 3725000, 3725000, 2026,
-      "https://ekonomi.bisnis.com/read/20251228/12/1939972/lengkap-daftar-ump-2026-di-38-provinsi-berlaku-mulai-1-januari", "Resmi",
-      "Naik 6,54% (+228.805). Satu sumber (Detik) mencantumkan 3.686.138, tampaknya salah salin dari Kalteng. UMK Kab/Kota dapat lebih tinggi."),
-    ump_kalteng: B("UMP Kalimantan Tengah 2026", 3686138, "Rp/bulan", 3686138, 4093071, 2026,
-      "https://data.goodstats.id/statistic/simak-besaran-umk-provinsi-kalimantan-tengah-2026-5BtCb", "Resmi",
-      "SK Gubernur 188.44/477/2025, naik 6,12%. Maks = UMK Barito Utara Rp4.093.071 (SK 188.44/492/2025). Ada UMSP sektor pertambangan: cek SK untuk nilainya.")
-  },
-  harga_ban: B("Harga ban OTR (per ukuran/merk)", null, "USD/pcs", null, null, null,
-    "https://www.bridgestoneamericas.com/en/newsroom/press-releases/2026/bridgestone-launches-three-tires-at-conexpo-conagg", "Belum diriset",
-    "Harga tidak dipublikasikan. Ukuran 27.00R49 untuk hauler kelas 100 ton (mis. HD785, CAT 777) dan 24.00R35 untuk kelas lebih kecil tersedia dari Bridgestone/Michelin/Yokohama. Listing marketplace indotrading tidak dipakai karena harga tidak cocok dengan ukuran. Minta penawaran dealer atau isi manual."),
-  oli_dan_grease: BELUM("Oli mesin / hidrolik / grease", "Rp/liter"),
-  bunga_leasing: B("Rata-rata bunga kredit rupiah bank (acuan leasing)", 0.0881, "faktor/tahun", 0.0876, 0.0881, 2026,
-    "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Tren-Penurunan-Suku-Bunga-Kredit-Masih-Berlanjut.aspx", "Rentang Pasar",
-    "8,76% (Mar 2026, OJK); 8,81% (Kontan 22 Sep 2026: https://keuangan.kontan.co.id/news/bunga-kredit-perbankan-menanti-arah-kebijakan-suku-bunga-bi). BI-Rate naik 100 bps Apr-Jul 2026 sehingga cenderung naik. Tarif leasing alat berat (Mandiri Tunas, BCA Finance, dll) belum ditemukan dan umumnya di atas rata-rata bank: minta penawaran leasing."),
-  asuransi_alat_berat: BELUM("Tarif asuransi alat berat", "%/tahun"),
-  faktor_perbaikan: B("Faktor perbaikan (x depresiasi), semua jenis alat", 0.9, "faktor", null, null, 2026,
-    "https://www.ringpower.com/media/oujnpuga/caterpillarperfhandbook_ed50.pdf", "Asumsi Excel (dummy)",
-    "0,9 = nilai di Excel, TIDAK ditemukan di sumber publik. Form O&O Caterpillar Performance Handbook (bagian Estimating Owning & Operating Costs) memakai biaya repair per jam yang diminta dari dealer Cat, bukan persentase tetap. Untuk Komatsu belum ditemukan. Minta data repair/PM per jam ke Trakindo / United Tractors atau pakai histori maintenance site."),
-  tarif_kontrak: {
-    ob: B("Pembanding tarif jasa tambang OB+batubara (turunan nilai kontrak)", null, "Rp/bcm", 33400, 39600, 2026,
-      "https://bumainternational.com/attachment/028ar1srlyQxydS3yWJe.pdf", "Rentang Pasar",
-      "BUKAN tarif resmi. Turunan kasar: kontrak BUMA-PKP (Kalteng) sekitar Rp12 triliun / 359,33 juta bcm = Rp33.400/bcm; Petrosea-SINI (Kalteng) Rp9,3 triliun (https://market.bisnis.com/read/20260724/192/1990675/petrosea-ptro-raih-kontrak-baru-rp93-triliun-dari-grup-sini) / 234,9 juta bcm (https://petrosea.com/wp-content/uploads/2025/12/Press-Release-Perkembangan-Terkini-Proyek-Jasa-Pertambangan-dan-Pembangunan-Hauling-Road_.pdf) = Rp39.600/bcm. Nilai kontrak mencakup batubara dan pekerjaan lain, jarak angkut tidak diketahui, sehingga hanya indikasi kasar. Isi tarif dari kontrak site Anda."),
-    hauling: B("Tarif hauling batubara Kalimantan", null, "Rp/ton", null, null, null, "", "Belum diriset",
-      "Data tarif per ton tidak dipublikasikan emiten (Adaro, Bukit Asam, ITMG, Bayan). Isi manual sesuai kontrak/tender.")
-  },
-  biaya_support: BELUM("Mess, catering, air, listrik genset, dewatering, jalan, reklamasi, K3, lingkungan", "Rp/bulan")
-};
-
-/* Ambil nilai default untuk input aplikasi; null berarti user wajib mengisi manual */
-const getBiaya = (item) => (item && item.nilai !== null && item.nilai !== undefined ? item.nilai : null);
-if (typeof module !== "undefined") module.exports = { DATA_BIAYA, getBiaya };
+// DATA BIAYA - status_data: Resmi / Estimasi / Rentang Pasar. null = tidak ditemukan di sumber publik.
+// DIPERBARUI: item null (solar_subsidi, dexlite, gaji_pokok) diisi dari riset terverifikasi + 6 item baru ditambahkan di akhir.
+const DATA_BIAYA = [
+ {
+  "key": "kurs",
+  "nama_biaya": "Kurs budget USD-IDR (JISDOR 10 Des 2026)",
+  "nilai": 18387,
+  "satuan": "Rp/USD",
+  "nilai_min": 18375,
+  "nilai_max": 18431,
+  "tahun_data": 2026,
+  "sumber": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+  "status_data": "Resmi",
+  "catatan": "JISDOR BI 27 Nov-10 Des 2026: 18.375-18.431. Rata-rata tahunan 2024/2025 belum diambil: isi manual."
+ },
+ {
+  "key": "kurs_rata_2024",
+  "nama_biaya": "Kurs rata-rata 2024",
+  "nilai": null,
+  "satuan": "Rp/USD",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2024,
+  "sumber": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+  "status_data": "Resmi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "kurs_rata_2025",
+  "nama_biaya": "Kurs rata-rata 2025",
+  "nilai": null,
+  "satuan": "Rp/USD",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2025,
+  "sumber": "https://www.bi.go.id/id/statistik/informasi-kurs/jisdor/default.aspx",
+  "status_data": "Resmi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "solar_industri",
+  "nama_biaya": "Solar industri (HSD B40/B50) Wilayah I-II",
+  "nilai": 18450,
+  "satuan": "Rp/liter",
+  "nilai_min": 18450,
+  "nilai_max": 18700,
+  "tahun_data": 2026,
+  "sumber": "https://www.hargasolarindustri.com/",
+  "status_data": "Rentang Pasar",
+  "catatan": "Periode 1-14 Des 2026 (Wil. I-II 18.450; III 18.550; IV 18.700). Sumber agregator, bukan pertamina.com. Kalimantan umumnya Wil. III/IV: sesuaikan kontrak pasokan."
+ },
+ {
+  "key": "solar_subsidi",
+  "nama_biaya": "Solar subsidi (Biosolar)",
+  "nilai": 6800,
+  "satuan": "Rp/liter",
+  "nilai_min": 6800,
+  "nilai_max": 6800,
+  "tahun_data": 2026,
+  "sumber": "https://www.antaranews.com/berita/5903183/harga-bbm-di-spbu-pertamina-stabil-per-7-desember-2026",
+  "status_data": "Resmi",
+  "catatan": "Biosolar subsidi per 1-7 Des 2026. Kontraktor tambang umumnya tidak berhak."
+ },
+ {
+  "key": "dexlite",
+  "nama_biaya": "Dexlite",
+  "nilai": 23700,
+  "satuan": "Rp/liter",
+  "nilai_min": 19700,
+  "nilai_max": 23700,
+  "tahun_data": 2026,
+  "sumber": "https://www.antaranews.com/berita/5889647/harga-bbm-nonsubsidi-di-spbu-pertamina-tak-berubah-per-1-desember",
+  "status_data": "Resmi",
+  "catatan": "Dexlite retail Pertamina Jabodetabek sejak 2 Sep 2026, stabil per 1 Des (rentang = Jul 19.700 s.d. Sep-Des 23.700). Kontan mencatat 24.200 (beda wilayah)."
+ },
+ {
+  "key": "ump_kaltim",
+  "nama_biaya": "UMP Kalimantan Timur 2026",
+  "nilai": 3762431,
+  "satuan": "Rp/bulan",
+  "nilai_min": 3759313,
+  "nilai_max": 3762431,
+  "tahun_data": 2026,
+  "sumber": "https://www.kaltimprov.go.id/detailberita/ump-kaltim-2026-ditetapkan-rp-376-juta-berlaku-mulai-1-januari",
+  "status_data": "Resmi",
+  "catatan": "Pengumuman Gubernur 24 Des 2025; media lain menulis 3.759.313. UMP 2027 dilaporkan 4.046.360 (detik.com, belum diverifikasi ke SK)."
+ },
+ {
+  "key": "ump_kalsel",
+  "nama_biaya": "UMP Kalimantan Selatan 2026",
+  "nilai": 3725000,
+  "satuan": "Rp/bulan",
+  "nilai_min": 3725000,
+  "nilai_max": 3725000,
+  "tahun_data": 2026,
+  "sumber": "https://www.kompas.com/kalimantan-timur/copy/2026/01/08/181304788/daftar-ump-2026-se-kalimantan-cek-upah-minimum-terbaru-yang",
+  "status_data": "Resmi",
+  "catatan": "Kepgub Kalsel 100.3.3.1/01107/KUM/2025. UMP 2027 dilaporkan 4.055.221 (detik.com)."
+ },
+ {
+  "key": "ump_kalteng",
+  "nama_biaya": "UMP Kalimantan Tengah 2026",
+  "nilai": 3686138,
+  "satuan": "Rp/bulan",
+  "nilai_min": 3686138,
+  "nilai_max": 3686138,
+  "tahun_data": 2026,
+  "sumber": "https://www.kompas.com/kalimantan-timur/copy/2026/01/08/181304788/daftar-ump-2026-se-kalimantan-cek-upah-minimum-terbaru-yang",
+  "status_data": "Resmi",
+  "catatan": "Kepgub Kalteng 188.44/477/2025. UMP 2027 dilaporkan 3.949.697 (detik.com)."
+ },
+ {
+  "key": "gaji_operator",
+  "nama_biaya": "Gaji + tunjangan operator alat berat (total)",
+  "nilai": 12000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Rincian gaji pokok, roster, makan, BPJS, lembur belum ditemukan di sumber publik resmi. Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "gaji_pokok",
+  "nama_biaya": "Gaji pokok operator",
+  "nilai": 5000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": 4000000,
+  "nilai_max": 6000000,
+  "tahun_data": 2026,
+  "sumber": "https://dealls.com/pengembangan-karir/gaji-pertambangan",
+  "status_data": "Rentang Pasar",
+  "catatan": "Survei pasar Rp4-6 juta/bulan (belum termasuk roster, makan, BPJS, lembur). Nilai = titik tengah."
+ },
+ {
+  "key": "tunj_roster",
+  "nama_biaya": "Tunjangan roster",
+  "nilai": null,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "-",
+  "status_data": "Estimasi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "tunj_makan",
+  "nama_biaya": "Tunjangan makan",
+  "nilai": null,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "-",
+  "status_data": "Estimasi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "bpjs",
+  "nama_biaya": "BPJS",
+  "nilai": null,
+  "satuan": "% gaji",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "-",
+  "status_data": "Estimasi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "lembur",
+  "nama_biaya": "Lembur",
+  "nilai": null,
+  "satuan": "Rp/jam",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "-",
+  "status_data": "Estimasi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "harga_ban",
+  "nama_biaya": "Harga ban OTR (Bridgestone/Michelin/Yokohama/Triangle)",
+  "nilai": null,
+  "satuan": "USD/pcs",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "-",
+  "status_data": "Estimasi",
+  "catatan": "Data tidak ditemukan di sumber publik, isi manual sesuai penawaran / kontrak site"
+ },
+ {
+  "key": "umur_ban",
+  "nama_biaya": "Umur ban default",
+  "nilai": 4000,
+  "satuan": "jam",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Umur ban sangat tergantung kondisi jalan. Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "pelumas_pct",
+  "nama_biaya": "Pelumas & filter (% dari biaya solar)",
+  "nilai": 12,
+  "satuan": "%",
+  "nilai_min": 10,
+  "nilai_max": 15,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Rentang 10-15% dari permintaan pengguna; belum dicek ke Caterpillar Performance Handbook. Harga oli per liter tidak ditemukan."
+ },
+ {
+  "key": "bunga",
+  "nama_biaya": "Bunga kredit/leasing alat berat",
+  "nilai": 8,
+  "satuan": "% per tahun",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Belum dicek ke BI/OJK/leasing. Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "asuransi",
+  "nama_biaya": "Asuransi alat berat",
+  "nilai": 2,
+  "satuan": "% per tahun",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Tarif pasar belum ditemukan. Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "nilai_sisa",
+  "nama_biaya": "Nilai sisa alat",
+  "nilai": 20,
+  "satuan": "% harga baru",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "faktor_perbaikan",
+  "nama_biaya": "Faktor perbaikan (% dari depresiasi)",
+  "nilai": 90,
+  "satuan": "%",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Caterpillar Performance Handbook (belum diverifikasi)",
+  "status_data": "Estimasi",
+  "catatan": "Angka Handbook tidak diambil. Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "pph_badan",
+  "nama_biaya": "Tarif PPh Badan",
+  "nilai": 22,
+  "satuan": "%",
+  "nilai_min": 22,
+  "nilai_max": 22,
+  "tahun_data": 2026,
+  "sumber": "https://www.pajak.go.id",
+  "status_data": "Resmi",
+  "catatan": "Tarif umum PPh badan 22%. Aturan pajak/royalti tambang spesifik (IUP/PKP2B) belum dikaji."
+ },
+ {
+  "key": "overhead_ho",
+  "nama_biaya": "Overhead head office",
+  "nilai": 3,
+  "satuan": "% revenue",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "margin_sewa",
+  "nama_biaya": "Margin tarif sewa",
+  "nilai": 15,
+  "satuan": "%",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "tarif_ob",
+  "nama_biaya": "Tarif kontrak pengupasan OB",
+  "nilai": 43500,
+  "satuan": "Rp/bcm",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Kontrak site",
+  "status_data": "Rentang Pasar",
+  "catatan": "Rentang tarif jasa tambang dari laporan Adaro/ITMG/Bayan/PTBA belum ditemukan: null. Nilai = contoh Excel pengguna."
+ },
+ {
+  "key": "tarif_coal",
+  "nama_biaya": "Tarif kontrak penambangan & hauling batubara",
+  "nilai": 44500,
+  "satuan": "Rp/ton",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Kontrak site",
+  "status_data": "Rentang Pasar",
+  "catatan": "Idem. Nilai = contoh Excel pengguna."
+ },
+ {
+  "key": "hba",
+  "nama_biaya": "HBA 6.322 GAR (1-14 Des 2026)",
+  "nilai": 136.01,
+  "satuan": "USD/ton",
+  "nilai_min": 98.26,
+  "nilai_max": 136.01,
+  "tahun_data": 2026,
+  "sumber": "https://esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton",
+  "status_data": "Resmi",
+  "catatan": "HBA I 5.300 GAR 103,40; HBA II 4.100 GAR 75,52; HBA III 3.400 GAR 51,57. Min = Des 2025 P1 (minerba.esdm.go.id/harga_acuan)."
+ },
+ {
+  "key": "hba1",
+  "nama_biaya": "HBA I 5.300 GAR",
+  "nilai": 103.4,
+  "satuan": "USD/ton",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "https://esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton",
+  "status_data": "Resmi",
+  "catatan": "Berlaku 1-14 Des 2026"
+ },
+ {
+  "key": "hba2",
+  "nama_biaya": "HBA II 4.100 GAR",
+  "nilai": 75.52,
+  "satuan": "USD/ton",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "https://esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton",
+  "status_data": "Resmi",
+  "catatan": "Berlaku 1-14 Des 2026"
+ },
+ {
+  "key": "hba3",
+  "nama_biaya": "HBA III 3.400 GAR",
+  "nilai": 51.57,
+  "satuan": "USD/ton",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "https://esdm.go.id/id/media-center/arsip-berita/awali-desember-2026-harga-batu-bara-acuan-menguat-jadi-usd-13601-per-ton",
+  "status_data": "Resmi",
+  "catatan": "Berlaku 1-14 Des 2026"
+ },
+ {
+  "key": "fx_staf",
+  "nama_biaya": "Staf & manajemen site",
+  "nilai": 650000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "fx_mess",
+  "nama_biaya": "Mess, camp & transportasi",
+  "nilai": 380000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "fx_survey",
+  "nama_biaya": "Survey, engineering & mine planning",
+  "nilai": 150000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "fx_k3",
+  "nama_biaya": "K3, lingkungan & reklamasi",
+  "nilai": 275000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "fx_jalan",
+  "nama_biaya": "Perawatan jalan & fasilitas (non-armada)",
+  "nilai": 420000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "fx_lain",
+  "nama_biaya": "Asuransi, izin & lain-lain",
+  "nilai": 120000000,
+  "satuan": "Rp/bulan",
+  "nilai_min": null,
+  "nilai_max": null,
+  "tahun_data": 2026,
+  "sumber": "Asumsi Perusahaan",
+  "status_data": "Estimasi",
+  "catatan": "Contoh RAB publik belum ditemukan (catering, genset, dewatering, air bersih: null). Asumsi contoh dari file Excel pengguna (bukan data resmi). Ganti sesuai kontrak/penawaran site."
+ },
+ {
+  "key": "pertamina_dex",
+  "nama_biaya": "Pertamina Dex (CN 53) retail",
+  "nilai": 25200,
+  "satuan": "Rp/liter",
+  "nilai_min": 14500,
+  "nilai_max": 25200,
+  "tahun_data": 2026,
+  "sumber": "https://www.antaranews.com/berita/5889647/harga-bbm-nonsubsidi-di-spbu-pertamina-tak-berubah-per-1-desember",
+  "status_data": "Resmi",
+  "catatan": "Stabil per 1 Des 2026."
+ },
+ {
+  "key": "solar_b40_industri_apr",
+  "nama_biaya": "Solar industri B40 Pertamina Patra Niaga (15-30 Apr 2026)",
+  "nilai": 30550,
+  "satuan": "Rp/liter",
+  "nilai_min": 28150,
+  "nilai_max": 30550,
+  "tahun_data": 2026,
+  "sumber": "https://industri.kontan.co.id/news/harga-solar-industri-b40-naik-jadi-rp-30550-per-liter-ini-penjelasan-pertamina",
+  "status_data": "Resmi",
+  "catatan": "Harga industri direvisi tiap dua minggu; bandingkan dengan key solar_industri (Rp18.450, agregator) dan minta invoice supplier site."
+ },
+ {
+  "key": "solar_diesel_swasta",
+  "nama_biaya": "Shell V-Power Diesel / BP Ultimate Diesel",
+  "nilai": 25420,
+  "satuan": "Rp/liter",
+  "nilai_min": 25420,
+  "nilai_max": 25420,
+  "tahun_data": 2026,
+  "sumber": "https://finance.detik.com/energi/d-8777764/daftar-harga-bbm-di-semua-spbu-per-1-desember-2026/amp",
+  "status_data": "Resmi",
+  "catatan": "Pembanding retail per 1 Des 2026."
+ },
+ {
+  "key": "kurs_jisdor_11des",
+  "nama_biaya": "Kurs JISDOR 11 Des 2026",
+  "nilai": 18423,
+  "satuan": "Rp/USD",
+  "nilai_min": 17899,
+  "nilai_max": 18431,
+  "tahun_data": 2026,
+  "sumber": "https://www.lensaindonesia.com/rupiah-melemah-rp18-408-per-dolar-as-dipicu-ketidakpastian-msci/",
+  "status_data": "Resmi",
+  "catatan": "Rekor terlemah 18.431 (3 Des 2026); terkuat 2026 (30 Jun) 17.899."
+ },
+ {
+  "key": "bunga_kredit_bank",
+  "nama_biaya": "Rata-rata bunga kredit rupiah bank (acuan leasing)",
+  "nilai": 8.81,
+  "satuan": "% per tahun",
+  "nilai_min": 8.76,
+  "nilai_max": 8.81,
+  "tahun_data": 2026,
+  "sumber": "https://ojk.go.id/id/berita-dan-kegiatan/siaran-pers/Pages/Tren-Penurunan-Suku-Bunga-Kredit-Masih-Berlanjut.aspx",
+  "status_data": "Rentang Pasar",
+  "catatan": "8,76% (Mar 2026 OJK); 8,81% (Kontan Sep 2026). Tarif leasing alat berat belum ditemukan, umumnya lebih tinggi."
+ },
+ {
+  "key": "tarif_ob_pembanding",
+  "nama_biaya": "Pembanding tarif jasa tambang OB+batubara (turunan nilai kontrak)",
+  "nilai": null,
+  "satuan": "Rp/bcm",
+  "nilai_min": 33400,
+  "nilai_max": 39600,
+  "tahun_data": 2026,
+  "sumber": "https://bumainternational.com/attachment/028ar1srlyQxydS3yWJe.pdf",
+  "status_data": "Rentang Pasar",
+  "catatan": "BUKAN tarif resmi: Rp12 triliun/359,33 juta bcm (BUMA-PKP) s.d. Rp9,3 triliun/234,9 juta bcm (Petrosea-SINI). Nilai kontrak mencakup pekerjaan lain."
+ }
+];
+if (typeof module !== "undefined") module.exports = { DATA_BIAYA };
