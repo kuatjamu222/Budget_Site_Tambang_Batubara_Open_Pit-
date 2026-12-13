@@ -51,6 +51,14 @@ GitHub Pages hanya menyajikan file statis (HTML, CSS, JavaScript) dan tidak puny
 - Alat support (dozer, grader, water truck, pompa) ada di database tetapi belum dihitung jumlahnya; biayanya lewat biaya tetap (fx_*).
 - Penyimpanan LocalStorage (IndexedDB belum). Export PDF lewat Print → Save as PDF. Import Excel membaca sheet `Input` dari hasil Export Excel aplikasi.
 
+## Harga beli alat (PENTING: ESTIMASI)
+- Harga alat berat baru tidak dipublikasikan pabrikan. Hanya 3 model punya acuan bersumber (Cat 320, Cat 336, Komatsu PC200: artikel machineryplanet.io 2026, sumber sekunder).
+- 121 model lain berstatus **Estimasi turunan**: tenaga alat (hp) × sekitar US$ 1.237 per hp (rata-rata 3 acuan itu), rentang 0,7× sampai 1,5×. Ini BUKAN harga pasar dan BUKAN harga pabrikan; kemungkinan paling meleset untuk dozer, grader, dan alat tambang besar. Aplikasi menampilkan catatan ini di Fase 03, 04, dan 05.
+- Ganti dengan penawaran dealer (Trakindo, United Tractors, dll.) sebelum dipakai untuk keputusan beli.
+
+## Alat tambahan
+Compactor, drill, water truck, pompa, fuel truck, service truck, light tower, dan genset sudah ada di data_alat.js (23 entri) tetapi spesifikasi dan harganya BELUM diverifikasi pabrikan (nilai kosong, isi manual). Total database sekarang 147 entri. Di aplikasi, yang bisa dipilih untuk armada masih excavator, wheel loader, dan hauler.
+
 ## Daftar Sumber Data
 | Item | Tahun | Status | Link sumber |
 |---|---|---|---|

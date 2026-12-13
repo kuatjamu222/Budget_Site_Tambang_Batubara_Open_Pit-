@@ -1,6 +1,7 @@
 // DATA ALAT - 124 model. status_data=Estimasi: nilai pendekatan, BUKAN angka resmi pabrikan.
 // harga_baru_usd & harga_ban_usd = null (tidak ada di sumber publik). Isi manual sesuai penawaran dealer.
 // DIPERBARUI: 3 model Caterpillar hauler (777, 785, 789) memakai spek resmi cat.com; sisanya riset asli Anda.
+// HARGA BELI: 3 acuan bersumber + sisanya ESTIMASI TURUNAN (tenaga x US$/hp). Alat tambahan (compactor, drill, water truck, pompa, dll.) spesifikasinya belum diverifikasi pabrikan.
 const DATA_ALAT = [
  {
   "id": 1,
@@ -27,7 +28,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 180000,
+  "harga_beli_max_usd": 220000,
+  "harga_beli_status": "Estimasi pasar (sumber sekunder, bukan harga pabrikan)",
+  "harga_beli_sumber": "https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 2,
@@ -54,7 +60,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 350000,
+  "harga_beli_max_usd": 420000,
+  "harga_beli_status": "Estimasi pasar (sumber sekunder, bukan harga pabrikan)",
+  "harga_beli_sumber": "https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 3,
@@ -81,7 +92,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 346000,
+  "harga_beli_max_usd": 742000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 4,
@@ -108,7 +124,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 372000,
+  "harga_beli_max_usd": 798000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 5,
@@ -135,7 +156,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 6,
@@ -162,7 +188,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 545000,
+  "harga_beli_max_usd": 1169000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 7,
@@ -189,7 +220,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 701000,
+  "harga_beli_max_usd": 1502000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 8,
@@ -216,7 +252,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1212000,
+  "harga_beli_max_usd": 2597000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 9,
@@ -243,7 +284,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 407000,
+  "harga_beli_max_usd": 872000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 10,
@@ -270,7 +316,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 11,
@@ -297,7 +348,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 450000,
+  "harga_beli_max_usd": 964000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 12,
@@ -324,7 +380,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 649000,
+  "harga_beli_max_usd": 1391000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 13,
@@ -351,7 +412,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Resmi (spek) / Estimasi (biaya)",
-  "catatan": "SPEK dari cat.com (12 Des 2026) 777 (07): payload 91,7 t, bak 64,1 m3 heaped, 1.025 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "SPEK dari cat.com (12 Des 2026) 777 (07): payload 91,7 t, bak 64,1 m3 heaped, 1.025 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 887000,
+  "harga_beli_max_usd": 1901000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 14,
@@ -378,7 +444,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Resmi (spek) / Estimasi (biaya)",
-  "catatan": "SPEK dari cat.com (12 Des 2026) 785: payload 147 t, bak 110 m3 heaped, 1.600 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "SPEK dari cat.com (12 Des 2026) 785: payload 147 t, bak 110 m3 heaped, 1.600 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1385000,
+  "harga_beli_max_usd": 2968000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 15,
@@ -405,7 +476,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Resmi (spek) / Estimasi (biaya)",
-  "catatan": "SPEK dari cat.com (12 Des 2026) 789: payload 193 t, bak 144 m3 heaped (dari halaman 789 (04)), 2.100 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "SPEK dari cat.com (12 Des 2026) 789: payload 193 t, bak 144 m3 heaped (dari halaman 789 (04)), 2.100 hp gross. Harga, solar, ban tetap ESTIMASI. | Sebelumnya: Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1818000,
+  "harga_beli_max_usd": 3895000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 16,
@@ -432,7 +508,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 186000,
+  "harga_beli_max_usd": 399000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 17,
@@ -459,7 +540,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 303000,
+  "harga_beli_max_usd": 649000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 18,
@@ -486,7 +572,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 411000,
+  "harga_beli_max_usd": 881000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 19,
@@ -513,7 +604,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 606000,
+  "harga_beli_max_usd": 1298000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 20,
@@ -540,7 +636,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 736000,
+  "harga_beli_max_usd": 1577000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 21,
@@ -567,7 +668,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 186000,
+  "harga_beli_max_usd": 399000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 22,
@@ -594,7 +700,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 242000,
+  "harga_beli_max_usd": 519000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 23,
@@ -621,7 +732,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 260000,
+  "harga_beli_max_usd": 556000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 24,
@@ -648,7 +764,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 286000,
+  "harga_beli_max_usd": 612000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 25,
@@ -675,7 +796,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 320000,
+  "harga_beli_max_usd": 686000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 26,
@@ -702,7 +828,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 364000,
+  "harga_beli_max_usd": 779000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 27,
@@ -729,7 +860,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 692000,
+  "harga_beli_max_usd": 1484000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 28,
@@ -756,7 +892,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 165000,
+  "harga_beli_max_usd": 200000,
+  "harga_beli_status": "Estimasi pasar (sumber sekunder, bukan harga pabrikan)",
+  "harga_beli_sumber": "https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 29,
@@ -783,7 +924,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 215000,
+  "harga_beli_max_usd": 460000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 30,
@@ -810,7 +956,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 286000,
+  "harga_beli_max_usd": 612000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 31,
@@ -837,7 +988,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 424000,
+  "harga_beli_max_usd": 909000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 32,
@@ -864,7 +1020,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 597000,
+  "harga_beli_max_usd": 1280000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 33,
@@ -891,7 +1052,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 952000,
+  "harga_beli_max_usd": 2040000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 34,
@@ -918,7 +1084,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1298000,
+  "harga_beli_max_usd": 2782000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 35,
@@ -945,7 +1116,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 2424000,
+  "harga_beli_max_usd": 5193000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 36,
@@ -972,7 +1148,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 398000,
+  "harga_beli_max_usd": 853000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 37,
@@ -999,7 +1180,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 632000,
+  "harga_beli_max_usd": 1354000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 38,
@@ -1026,7 +1212,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 692000,
+  "harga_beli_max_usd": 1484000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 39,
@@ -1053,7 +1244,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1013000,
+  "harga_beli_max_usd": 2170000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 40,
@@ -1080,7 +1276,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1645000,
+  "harga_beli_max_usd": 3524000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 41,
@@ -1107,7 +1308,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 173000,
+  "harga_beli_max_usd": 371000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 42,
@@ -1134,7 +1340,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 229000,
+  "harga_beli_max_usd": 490000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 43,
@@ -1161,7 +1372,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 306000,
+  "harga_beli_max_usd": 657000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 44,
@@ -1188,7 +1404,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 454000,
+  "harga_beli_max_usd": 972000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 45,
@@ -1215,7 +1436,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 545000,
+  "harga_beli_max_usd": 1169000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 46,
@@ -1242,7 +1468,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 744000,
+  "harga_beli_max_usd": 1595000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 47,
@@ -1269,7 +1500,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 130000,
+  "harga_beli_max_usd": 278000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 48,
@@ -1296,7 +1532,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 186000,
+  "harga_beli_max_usd": 399000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 49,
@@ -1323,7 +1564,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 225000,
+  "harga_beli_max_usd": 482000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 50,
@@ -1350,7 +1596,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 242000,
+  "harga_beli_max_usd": 519000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 51,
@@ -1377,7 +1628,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 173000,
+  "harga_beli_max_usd": 371000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 52,
@@ -1404,7 +1660,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 242000,
+  "harga_beli_max_usd": 519000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 53,
@@ -1431,7 +1692,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 286000,
+  "harga_beli_max_usd": 612000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 54,
@@ -1458,7 +1724,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 476000,
+  "harga_beli_max_usd": 1020000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 55,
@@ -1485,7 +1756,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 866000,
+  "harga_beli_max_usd": 1855000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 56,
@@ -1512,7 +1788,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 138000,
+  "harga_beli_max_usd": 297000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 57,
@@ -1539,7 +1820,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 234000,
+  "harga_beli_max_usd": 501000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 58,
@@ -1566,7 +1852,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 294000,
+  "harga_beli_max_usd": 631000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 59,
@@ -1593,7 +1884,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 424000,
+  "harga_beli_max_usd": 909000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 60,
@@ -1620,7 +1916,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 675000,
+  "harga_beli_max_usd": 1447000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 61,
@@ -1647,7 +1948,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 866000,
+  "harga_beli_max_usd": 1855000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 62,
@@ -1674,7 +1980,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 952000,
+  "harga_beli_max_usd": 2040000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 63,
@@ -1701,7 +2012,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 138000,
+  "harga_beli_max_usd": 297000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 64,
@@ -1728,7 +2044,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 190000,
+  "harga_beli_max_usd": 408000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 65,
@@ -1755,7 +2076,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 277000,
+  "harga_beli_max_usd": 594000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 66,
@@ -1782,7 +2108,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 138000,
+  "harga_beli_max_usd": 297000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 67,
@@ -1809,7 +2140,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 173000,
+  "harga_beli_max_usd": 371000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 68,
@@ -1836,7 +2172,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 138000,
+  "harga_beli_max_usd": 297000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 69,
@@ -1863,7 +2204,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 234000,
+  "harga_beli_max_usd": 501000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 70,
@@ -1890,7 +2236,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 303000,
+  "harga_beli_max_usd": 649000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 71,
@@ -1917,7 +2268,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 72,
@@ -1944,7 +2300,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 692000,
+  "harga_beli_max_usd": 1484000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 73,
@@ -1971,7 +2332,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 692000,
+  "harga_beli_max_usd": 1484000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 74,
@@ -1998,7 +2364,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 866000,
+  "harga_beli_max_usd": 1855000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 75,
@@ -2025,7 +2396,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 147000,
+  "harga_beli_max_usd": 315000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 76,
@@ -2052,7 +2428,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 190000,
+  "harga_beli_max_usd": 408000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 77,
@@ -2079,7 +2460,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 277000,
+  "harga_beli_max_usd": 594000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 78,
@@ -2106,7 +2492,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 156000,
+  "harga_beli_max_usd": 334000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 79,
@@ -2133,7 +2524,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 186000,
+  "harga_beli_max_usd": 399000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 80,
@@ -2160,7 +2556,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 225000,
+  "harga_beli_max_usd": 482000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 81,
@@ -2187,7 +2588,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 128000,
+  "harga_beli_max_usd": 275000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 82,
@@ -2214,7 +2620,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 234000,
+  "harga_beli_max_usd": 501000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 83,
@@ -2241,7 +2652,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 303000,
+  "harga_beli_max_usd": 649000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 84,
@@ -2268,7 +2684,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 85,
@@ -2295,7 +2716,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 675000,
+  "harga_beli_max_usd": 1447000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 86,
@@ -2322,7 +2748,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 147000,
+  "harga_beli_max_usd": 315000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 87,
@@ -2349,7 +2780,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 216000,
+  "harga_beli_max_usd": 464000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 88,
@@ -2376,7 +2812,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 260000,
+  "harga_beli_max_usd": 556000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 89,
@@ -2403,7 +2844,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 346000,
+  "harga_beli_max_usd": 742000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 90,
@@ -2430,7 +2876,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 606000,
+  "harga_beli_max_usd": 1298000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 91,
@@ -2457,7 +2908,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 173000,
+  "harga_beli_max_usd": 371000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 92,
@@ -2484,7 +2940,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 216000,
+  "harga_beli_max_usd": 464000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 93,
@@ -2511,7 +2972,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 260000,
+  "harga_beli_max_usd": 556000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 94,
@@ -2538,7 +3004,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 113000,
+  "harga_beli_max_usd": 241000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 95,
@@ -2565,7 +3036,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 147000,
+  "harga_beli_max_usd": 315000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 96,
@@ -2592,7 +3068,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 606000,
+  "harga_beli_max_usd": 1298000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 97,
@@ -2619,7 +3100,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1212000,
+  "harga_beli_max_usd": 2597000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 98,
@@ -2646,7 +3132,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1731000,
+  "harga_beli_max_usd": 3710000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 99,
@@ -2673,7 +3164,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 128000,
+  "harga_beli_max_usd": 275000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 100,
@@ -2700,7 +3196,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 234000,
+  "harga_beli_max_usd": 501000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 101,
@@ -2727,7 +3228,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 102,
@@ -2754,7 +3260,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 320000,
+  "harga_beli_max_usd": 686000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 103,
@@ -2781,7 +3292,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 433000,
+  "harga_beli_max_usd": 927000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 104,
@@ -2808,7 +3324,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 415000,
+  "harga_beli_max_usd": 890000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 105,
@@ -2835,7 +3356,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 563000,
+  "harga_beli_max_usd": 1206000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 106,
@@ -2862,7 +3388,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 173000,
+  "harga_beli_max_usd": 371000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 107,
@@ -2889,7 +3420,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 190000,
+  "harga_beli_max_usd": 408000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 108,
@@ -2916,7 +3452,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 606000,
+  "harga_beli_max_usd": 1298000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 109,
@@ -2943,7 +3484,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 866000,
+  "harga_beli_max_usd": 1855000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 110,
@@ -2970,7 +3516,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1039000,
+  "harga_beli_max_usd": 2226000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 111,
@@ -2997,7 +3548,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 2597000,
+  "harga_beli_max_usd": 5564000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 112,
@@ -3024,7 +3580,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 3203000,
+  "harga_beli_max_usd": 6863000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 113,
@@ -3051,7 +3612,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 128000,
+  "harga_beli_max_usd": 275000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 114,
@@ -3078,7 +3644,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 260000,
+  "harga_beli_max_usd": 556000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 115,
@@ -3105,7 +3676,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 346000,
+  "harga_beli_max_usd": 742000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 116,
@@ -3132,7 +3708,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 866000,
+  "harga_beli_max_usd": 1855000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 117,
@@ -3159,7 +3740,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 138000,
+  "harga_beli_max_usd": 297000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 118,
@@ -3186,7 +3772,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 190000,
+  "harga_beli_max_usd": 408000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 119,
@@ -3213,7 +3804,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 277000,
+  "harga_beli_max_usd": 594000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 120,
@@ -3240,7 +3836,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 182000,
+  "harga_beli_max_usd": 390000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 121,
@@ -3267,7 +3868,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 606000,
+  "harga_beli_max_usd": 1298000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 122,
@@ -3294,7 +3900,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 1471000,
+  "harga_beli_max_usd": 3153000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 123,
@@ -3321,7 +3932,12 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 260000,
+  "harga_beli_max_usd": 556000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
  },
  {
   "id": 124,
@@ -3348,7 +3964,748 @@ const DATA_ALAT = [
   "sumber_harga": "Estimasi - harga_baru_usd null; harga_contoh_usd = asumsi contoh file Excel pengguna, bukan harga resmi",
   "tahun_data": 2026,
   "status_data": "Estimasi",
-  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran."
+  "catatan": "Spesifikasi PENDEKATAN kelas alat (tenaga, berat, solar rata-rata). Cocokkan dengan brosur resmi/penawaran dealer. Harga baru dan harga ban tidak dipublikasikan: isi manual sesuai penawaran.",
+  "harga_beli_min_usd": 87000,
+  "harga_beli_max_usd": 185000,
+  "harga_beli_status": "Estimasi turunan (bukan harga pasar, bukan harga pabrikan)",
+  "harga_beli_sumber": "Skala tenaga: US$ 1237 per hp, rata-rata 3 acuan excavator (Cat 320, Cat 336, Komatsu PC200) dari https://m.machineryplanet.io/blog/caterpillar-vs-komatsu-excavators-2026",
+  "harga_beli_tahun": 2026
+ },
+ {
+  "id": null,
+  "merk": "Caterpillar",
+  "model": "CS56",
+  "jenis": "Compactor",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Caterpillar",
+  "model": "CS66B",
+  "jenis": "Compactor",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Bomag",
+  "model": "BW 213 D-5",
+  "jenis": "Compactor",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Dynapac",
+  "model": "CA2500",
+  "jenis": "Compactor",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Hamm",
+  "model": "H 13i",
+  "jenis": "Compactor",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Epiroc",
+  "model": "Pit Viper 235",
+  "jenis": "Drill",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Epiroc",
+  "model": "Pit Viper 271",
+  "jenis": "Drill",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Epiroc",
+  "model": "SmartROC D65",
+  "jenis": "Drill",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Sandvik",
+  "model": "Pantera DP1500i",
+  "jenis": "Drill",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Caterpillar",
+  "model": "777 Water Truck",
+  "jenis": "Water Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Caterpillar",
+  "model": "785 Water Truck",
+  "jenis": "Water Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Komatsu",
+  "model": "HD465 Water Truck",
+  "jenis": "Water Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Water Truck 10.000 L",
+  "jenis": "Water Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Water Truck 40.000 L",
+  "jenis": "Water Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Multiflo",
+  "model": "MF420",
+  "jenis": "Pompa",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Weir (Warman)",
+  "model": "8/6",
+  "jenis": "Pompa",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Pompa Diesel 4 inci",
+  "jenis": "Pompa",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Pompa Diesel 8 inci",
+  "jenis": "Pompa",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Pompa Diesel 10 inci",
+  "jenis": "Pompa",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Fuel Truck",
+  "jenis": "Fuel Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Service Truck",
+  "jenis": "Service Truck",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Light Tower",
+  "jenis": "Light Tower",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
+ },
+ {
+  "id": null,
+  "merk": "Generik",
+  "model": "Genset",
+  "jenis": "Genset",
+  "kapasitas_bucket_m3": null,
+  "kapasitas_bak_ton": null,
+  "kapasitas_bak_m3": null,
+  "tenaga_hp": null,
+  "berat_ton": null,
+  "solar_l_per_jam": null,
+  "harga_baru_usd": null,
+  "harga_contoh_usd": null,
+  "umur_ekonomis_tahun": null,
+  "jam_per_tahun": null,
+  "umur_ban_jam": null,
+  "jumlah_ban": null,
+  "ukuran_ban": null,
+  "harga_ban_usd": null,
+  "gaji_operator_bln": null,
+  "sumber_spek": null,
+  "sumber_dealer": null,
+  "sumber_harga": null,
+  "tahun_data": 2026,
+  "status_data": "Estimasi (belum diverifikasi pabrikan)",
+  "catatan": "Spesifikasi dan harga BELUM diverifikasi ke pabrikan: isi manual dari brosur/penawaran dealer.",
+  "harga_beli_min_usd": null,
+  "harga_beli_max_usd": null,
+  "harga_beli_status": "Belum diriset",
+  "harga_beli_sumber": null,
+  "harga_beli_tahun": null
  }
 ];
 if (typeof module !== "undefined") module.exports = { DATA_ALAT };

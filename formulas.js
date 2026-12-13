@@ -16,6 +16,7 @@ const DEFAULT_CTX = {
   bucket: 6.7, ff: 0.85, sf: 0.8, ctLoader: 28, efLoader: 0.83, densitas: 2.2,
   payloadBcm: 41.3636, jarak: 2500, vIsi: 22, vKosong: 32, spot: 2.5, antri: 1, pass: 10,
   obTotal: 7200000, bbTotal: 1415000, srAvg: 5.09, vol1: 520000, plOB: 486.19, jamEf1: 413.1, nL1: 3, nH1: 12, perBcmOB: 30000, perTonBB: 25000,
+  unitPuncak: 3, investasi: 55200000000, hematBulan: 1000000000,
   prodHauler: 104.71, prodLoader: 486.19, haulerBulat: 5,
   jamTersedia: 540, PA: 0.9, UA: 0.85, target: 520000, kapUnit: 200845, volume: 7200000,
   tarif: 43500, biayaTotal: 0, overheadPct: 0.05, pajakPct: 0.22, jamRusak: 54, jamStandby: 81
@@ -175,6 +176,16 @@ const FORMULAS = {
     "Biaya per ton batubara dan biaya per bcm OB dari Fase 04; SR dari rumus Stripping Ratio.",
     (c) => `${rp(c.perTonBB)} + ${fmt(c.srAvg, 2)} x ${rp(c.perBcmOB)} = ${rp(c.perTonBB + c.srAvg * c.perBcmOB)} /ton`,
     "Praktik umum biaya tambang terbuka"),
+  investasi: F("Investasi Alat (Rp)", "investasi = unit puncak x harga beli per unit (USD) x kurs",
+    (unit, hargaUsd, kurs) => unit * hargaUsd * kurs,
+    "Bila alat dibeli, uang sebesar harga beli semua unit yang bekerja bersamaan pada bulan puncak harus tersedia di awal.",
+    "Unit puncak dari Fase 02; harga beli dari data_alat.js (rentang harga beli atau harga contoh); kurs dari Fase 01.",
+    (c) => `${c.unitPuncak} x ${fmt(c.harga)} x ${fmt(c.kurs)} = ${rp(c.unitPuncak * c.harga * c.kurs)}`, "Penawaran dealer; Asumsi Perusahaan"),
+  balikModal: F("Balik Modal Beli dibanding Sewa (bulan)", "balik modal = investasi / hemat kas per bulan; hemat kas = tarif sewa - (operasi + bunga + asuransi)",
+    (inv, hemat) => bagi(inv, hemat),
+    "Berapa bulan penghematan dari tidak menyewa dibutuhkan untuk menutup uang pembelian alat.",
+    "Investasi dari rumus Investasi Alat; tarif sewa, biaya operasi, bunga, asuransi dari Fase 03.",
+    (c) => `${rp(c.investasi)} / ${rp(c.hematBulan)} = ${fmt(bagi(c.investasi, c.hematBulan), 1)} bulan`, "Praktik analisis beli dibanding sewa"),
   waterfall: F("Waterfall Selisih (Rp)", "substitusi berurutan: unit -> PA -> UA -> produktivitas, sisanya Lainnya",
     (b, a) => { const out = (x) => x.unit * x.jam * x.PA * x.UA * x.prod; let cur = { ...b }, rows = [], prev = out(b);
       for (const k of ["unit", "PA", "UA", "prod"]) { cur[k] = a[k]; const now = out(cur); rows.push([k, now - prev]); prev = now; }
@@ -186,7 +197,7 @@ const FORMULAS = {
 /* Tanya Bebas: cari rumus paling cocok dari kata kunci */
 const SINONIM = { ban: "ban", solar: "solar", bbm: "solar", oli: "pelumas", pelumas: "pelumas", operator: "operator", gaji: "operator",
   depresiasi: "depresiasi", bunga: "bunga", asuransi: "asuransi", sewa: "tarifSewa", cycle: "cycleTime", siklus: "cycleTime",
-  fleet: "fleetMatching", pit: "fleetPit", sr: "stripping", stripping: "stripping", strip: "stripping", alat: "kebutuhanUnit", unit: "kebutuhanUnit", kebutuhan: "kebutuhanUnit", matching: "fleetMatching", hauler: "prodHauler", loader: "prodLoader", revenue: "revenue", pendapatan: "revenue",
+  fleet: "fleetMatching", pit: "fleetPit", beli: "investasi", investasi: "investasi", modal: "balikModal", balik: "balikModal", sr: "stripping", stripping: "stripping", strip: "stripping", alat: "kebutuhanUnit", unit: "kebutuhanUnit", kebutuhan: "kebutuhanUnit", matching: "fleetMatching", hauler: "prodHauler", loader: "prodLoader", revenue: "revenue", pendapatan: "revenue",
   pajak: "pajak", overhead: "overhead", laba: "labaBersih", waterfall: "waterfall", selisih: "waterfall", pa: "PA", ua: "UA", efisiensi: "efisiensi" };
 function tanyaBebas(q, ctx = DEFAULT_CTX) {
   const kata = (q || "").toLowerCase().split(/[^a-z0-9]+/);
