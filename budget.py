@@ -330,6 +330,11 @@ def alert_water_truck(ada, butuh):
     return "JALAN BERDEBU, RISIKO KECELAKAAN" if ada < butuh else None
 
 
+def biaya_support(unit, biaya_per_jam, jam_kerja):
+    """Biaya alat support per bulan = unit x biaya per jam x jam kerja efektif (sama dengan biayaSupport di formulas.js)."""
+    return unit * biaya_per_jam * jam_kerja
+
+
 # ========================================================== CONTOH DATA (= Excel)
 KURS, SOLAR, PELUMAS, MARGIN = 16000, 13500, 0.12, 0.15
 LOADER = dict(nama="Excavator PC1250", harga=1150000, umur=5, jam=5000, sisa=0.2, bunga=0.08, asr=0.02,

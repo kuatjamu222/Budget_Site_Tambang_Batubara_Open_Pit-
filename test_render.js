@@ -21,3 +21,13 @@ test("02C: 9 alat support dan peringatan bila pompa/water truck kurang", () => {
 test("Klik angka: penjelasan rumus baru bisa dibuka tanpa error", () => {
   for (const k of ["obPlan", "totalMaterial", "sisaCadangan", "passLoader", "waktuLoading", "haulerPerLoader", "statusPass", "dumpTruckButuh", "grader", "waterTruck", "dozerSupport", "compactor", "pompaDewatering", "wheelLoader", "fuelTruck", "serviceTruck", "lightVehicle", "kebutuhanUnit", "cycleTime"]) {
     vm.runInContext(`explain(${JSON.stringify(k)}, "H")`, c); const t = dom.pop.innerHTML; assert.ok(t.includes("Asal rumus"), k); assert.ok(!/NaN|undefined/.test(t), k + ": " + t.slice(0, 200)); } });
+
+test("Biaya support tampil: 02C (pilih model + biaya), 03 (Rp/jam), 04 (Rp/bulan)", () => {
+  const h2 = html(4), h5 = html(5), h6 = html(6);
+  for (const k of ["data-ssel=\"dozerSupport\"", "Biaya per jam", "Biaya per bulan", "isi manual"]) assert.ok(h2.includes(k), "02C: " + k);
+  assert.ok(h5.includes("Biaya alat support"), "03"); assert.ok(h6.includes("Biaya alat support (Rp/bulan)"), "04"); });
+
+test("Investasi support tampil di 04 dan beli/sewa di 05", () => { for (const i of [6, 7]) { const h = html(i); assert.ok(h.includes("Pompa Dewatering") && h.includes("Dozer Support"), "tab " + i); } });
+test("02B: status ISI KAPASITAS tampil merah untuk Hino tanpa data bak", () => {
+  vm.runInContext(`S.H.merk = "Hino"; S.H.model = "Dutro Dump 136 HD"; applyAlat(S, "H");`, c); const h = html(3); assert.ok(h.includes("ISI KAPASITAS")); assert.ok(h.includes('class="bdg merah"'));
+  vm.runInContext(`S = J(DEF);`, c); });

@@ -44,3 +44,9 @@ class Rumus02(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BiayaSupport(unittest.TestCase):
+    def test_biaya_support_bulanan(self):
+        self.assertEqual(b.biaya_support(3, 500000, 450), 675000000)
+        self.assertEqual(b.biaya_support(0, 500000, 450), 0)

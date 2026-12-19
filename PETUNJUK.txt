@@ -1,0 +1,12 @@
+BUDGET SITE TAMBANG BATUBARA OPEN PIT
+
+index.html  = aplikasi LENGKAP dalam SATU file (tampilan, rumus, data biaya, database alat, logika).
+              Pasang di GitHub Pages: ganti index.html di repo dengan file ini.
+              Hanya impor/ekspor Excel yang memuat SheetJS dari internet; selebihnya jalan sendiri.
+
+sumber/     = bahan pengembangan (tidak perlu dipasang):
+  app.js, formulas.js, data_biaya.js, data_alat.js, style.css, index.html (kerangka)
+  budget.py        rumus yang sama persis untuk uji di Colab
+  tests/           tes otomatis (node --test tests/...  dan  python3 -m unittest discover tests)
+  build_single.py  membuat ulang index.html satu file ke sumber/dist/index.html
+  README.md        catatan perubahan 02A, 02B, 02C, biaya support, dan Hino

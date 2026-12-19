@@ -6,12 +6,16 @@
 - **02B Fleet Matching**: input jarak OB ke disposal 2,5 km, jarak Coal ke stockpile 1,5 km, panjang jalan 5 km, luas pit 20 Ha, jam kerja efektif 450 jam/bulan. Pilih loader dan hauler dari dropdown; Pass, Waktu Loading (Pass x 35 detik), Cycle Time, Hauler per Loader, dan Status (PAS / BOROS / TIDAK COCOK) dihitung otomatis. Excavator dan Dump Truck OB dan Coal dihitung otomatis dan langsung dipakai di 03, 04, 05.
 - **02C Alat Support**: Grader, Water Truck, Dozer Support, Compactor, Pompa Dewatering, Wheel Loader, Fuel Truck, Service Truck, Light Vehicle dihitung dari input 02B, dengan peringatan "PIT BERISIKO BANJIR, TAMBAH POMPA" dan "JALAN BERDEBU, RISIKO KECELAKAAN".
 - Asumsi yang saya pilih (ubah bila perlu): Pass dibulatkan ke bilangan bulat; Pass 4 = KURANG PAS (kuning); Dozer memakai OB bulan puncak; Alat utama = total excavator + dump truck bulan puncak; hari hujan bawaan 15 hari/bulan; karyawan bawaan 120; pompa dan water truck tersedia bawaan 0 (isi unit yang Anda punya).
+- **Biaya alat support** (02C) dihitung dengan rumus biaya yang sama seperti loader dan hauler (kepemilikan + operasi), lalu masuk ke 03 (Rp/jam), 04 (Rp/bulan), dan 05 (biaya bulanan dan laba). Model dipilih dari database; Compactor, Fuel Truck, Service Truck, dan Light Vehicle tidak punya data di database, jadi harga dan solarnya HARUS diisi manual (dihitung Rp 0 dan ada peringatan sampai diisi). Investasi beli/sewa belum memasukkan alat support.
+- **Investasi beli/sewa** (04 dan 05) sekarang memasukkan 9 alat support selain 4 alat utama.
+- **Merk Hino (alat angkut):** 9 dump truck Hino di Indonesia ditambahkan ke data_alat.js (Dutro Dump 115 HD, 136 HD, 136 HDX, 136 HDX LSD, Ranger Dump FG, FM 260 JD, FM 280 JD, FM 285 JD, FM 340). Sumber sekunder: portal otomotif (oto.com, zigwheels.co.id) dan dua skripsi; harga = OTR (bukan harga pabrikan). Kolom `isi_manual` menandai data yang kosong di sumber (solar dan harga ban kosong untuk semua Hino; kapasitas bak atau harga kosong untuk sebagian). Aplikasi memberi peringatan "Data ... belum lengkap" sampai Anda mengisinya, dan status Pass menampilkan ISI KAPASITAS bila kapasitas bak kosong.
+- **File tunggal:** `python3 build_single.py` menggabungkan semua file menjadi `dist/index.html` (hanya SheetJS untuk Excel yang tetap dimuat dari internet).
 - Jam kerja efektif 450 jam dipakai untuk menghitung jumlah alat dan biaya; mengubah ketersediaan alat di What-If menurunkan jam itu secara proporsional.
 - Rumus baru ada di `formulas.js` dan `budget.py` (sama persis). Data lama versi sebelumnya (SR tunggal dan OB manual) dimigrasikan otomatis; OB manual tidak dipakai lagi.
 
 ### Menjalankan tes
 ```
-node --test tests/test_formulas.js tests/test_app.js tests/test_render.js
+node --test tests/test_formulas.js tests/test_app.js tests/test_render.js tests/test_bundle.js
 python3 -m unittest discover tests
 ```
 

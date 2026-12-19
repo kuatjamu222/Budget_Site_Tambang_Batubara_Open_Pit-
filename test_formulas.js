@@ -38,3 +38,6 @@ test("02C: peringatan pompa dan water truck", () => {
 test("Setiap rumus baru punya penjelasan untuk popup klik angka", () => {
   for (const k of ["obPlan", "totalMaterial", "sisaCadangan", "passLoader", "waktuLoading", "haulerPerLoader", "statusPass", "dumpTruckButuh", "grader", "waterTruck", "dozerSupport", "compactor", "pompaDewatering", "wheelLoader", "fuelTruck", "serviceTruck", "lightVehicle"]) {
     assert.ok(F[k], k + " belum ada"); for (const f of ["nama", "rumus_teks", "alasan", "asal_angka", "referensi"]) assert.ok(F[k][f], `${k}.${f} kosong`); } });
+
+test("Biaya alat support per bulan = unit x biaya per jam x jam kerja", () => { assert.equal(F.biayaSupport.fn(3, 500000, 450), 675000000); assert.equal(F.biayaSupport.fn(0, 500000, 450), 0);
+  for (const f of ["nama", "rumus_teks", "alasan", "asal_angka", "referensi"]) assert.ok(F.biayaSupport[f], f); });

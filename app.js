@@ -24,17 +24,28 @@ function applyAlat(o, t) {
   const x = o[t], a = DATA_ALAT.concat(o.baru || []).find((e) => e.merk === x.merk && e.model === x.model); if (!a) return;
   const ld = t === "L" || t === "Lb", set = (k, v) => { if (v != null) x[k] = v; };
   x.nama = a.merk + " " + a.model;
-  if (ld) set("bucket", a.kapasitas_bucket_m3); else { set("ton", a.kapasitas_bak_ton); set("m3", a.kapasitas_bak_m3); }
+  if (ld) set("bucket", a.kapasitas_bucket_m3); else { x.ton = a.kapasitas_bak_ton ?? 0; x.m3 = a.kapasitas_bak_m3 ?? 0; }
   set("lph", a.solar_l_per_jam); set("harga", hbf(a) ?? a.harga_contoh_usd); set("umur", a.umur_ekonomis_tahun); set("jam", a.jam_per_tahun);
   set("nBan", a.jumlah_ban); set("uBan", a.umur_ban_jam); set("hBan", a.harga_ban_usd); set("gaji", a.gaji_operator_bln);
-  x.dummy = hbf(a) == null; x.hStat = a.harga_beli_status ?? null; x.hMin = a.harga_beli_min_usd ?? null; x.hMax = a.harga_beli_max_usd ?? null;
+  x.manual = a.isi_manual || []; if (x.manual.includes("solar")) x.lph = 0; if (x.manual.includes("harga_ban")) x.hBan = 0; if (x.manual.includes("harga")) x.harga = 0;
+  x.dummy = hbf(a) == null && !x.manual.includes("harga"); x.hStat = a.harga_beli_status ?? null; x.hMin = a.harga_beli_min_usd ?? null; x.hMax = a.harga_beli_max_usd ?? null;
 }
 const kindsOf = (t) => (t === "L" || t === "Lb" ? ["Excavator", "Wheel Loader"] : ["Hauler/Dump Truck"]);
 ["L", "H", "Lb", "Hb"].forEach((t) => applyAlat(DEF, t));
+/* Alat support: [kunci, nama, jenis di database alat, jumlah operator]. Alat tanpa data (compactor, fuel truck, service truck, light vehicle) TIDAK diberi harga karangan: harga 0 = isi manual. */
+const SUP = [["dozerSupport", "Dozer Support", "Dozer", 2], ["grader", "Grader", "Grader", 2], ["waterTruck", "Water Truck", "Water Truck", 2], ["compactor", "Compactor", "Compactor", 2], ["pompa", "Pompa Dewatering", "Pompa", 0],
+  ["wheelLoader", "Wheel Loader", "Wheel Loader", 2], ["fuelTruck", "Fuel Truck", "Fuel Truck", 1], ["serviceTruck", "Service Truck", "Service Truck", 1], ["lightVehicle", "Light Vehicle", null, 1]];
+const dataAda = (a) => (hbf(a) ?? a.harga_contoh_usd) != null && a.solar_l_per_jam != null;
+function fillSup(x, a) {
+  x.merk = a.merk; x.model = a.model; x.nama = a.merk + " " + a.model; x.harga = hbf(a) ?? a.harga_contoh_usd ?? 0; x.lph = a.solar_l_per_jam ?? 0;
+  [["umur", "umur_ekonomis_tahun"], ["jam", "jam_per_tahun"], ["nBan", "jumlah_ban"], ["uBan", "umur_ban_jam"], ["hBan", "harga_ban_usd"], ["gaji", "gaji_operator_bln"]].forEach(([k, f]) => { if (a[f] != null) x[k] = a[f]; });
+}
+DEF.sp = {}; SUP.forEach(([key, label, jenis, nOpr]) => { const x = { label, jenis, merk: "", model: "", nama: label, harga: 0, umur: 5, jam: 4000, sisa: 0.2, asr: 0.02, lph: 0, nBan: 0, hBan: 0, uBan: 4000, fRep: 0.9, gaji: 12000000, nOpr };
+  const a = jenis && DATA_ALAT.find((e) => e.jenis === jenis && dataAda(e)); if (a) fillSup(x, a); DEF.sp[key] = x; });
 let S = J(DEF);
 try { let t = JSON.parse(localStorage.getItem(KEY));
   if (!t) { t = JSON.parse(localStorage.getItem("bstbop_v1")); if (t) { ["sr", "srAuto", "ob"].forEach((k) => delete t[k]); ["L", "Lb"].forEach((k) => { if (t[k]) t[k].ct = 35; }); ["H", "Hb"].forEach((k) => { if (t[k]) t[k].antri = 0; }); } }
-  if (t) { S = Object.assign(J(DEF), t); S.p = Object.assign({}, DEF.p, t.p); S.sup = Object.assign({}, DEF.sup, t.sup); if (!Array.isArray(S.srBln) || S.srBln.length !== 12) S.srBln = J(DEF.srBln); } } catch (e) {}
+  if (t) { S = Object.assign(J(DEF), t); S.p = Object.assign({}, DEF.p, t.p); S.sup = Object.assign({}, DEF.sup, t.sup); S.sp = {}; Object.keys(DEF.sp).forEach((k) => { S.sp[k] = Object.assign({}, DEF.sp[k], (t.sp || {})[k]); }); if (!Array.isArray(S.srBln) || S.srBln.length !== 12) S.srBln = J(DEF.srBln); } } catch (e) {}
 syncJarak(S);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -47,51 +58,59 @@ function cost(a, s) {
 }
 function syncJarak(s) { s.H.jarak = s.p.jarakOB * 1000; s.Hb.jarak = s.p.jarakCoal * 1000; }
 function fleet(s, H = s.H, L = s.L, dens = s.dens) {
-  const pl = FM.prodLoader.fn(L.bucket, L.ff, L.sf, L.ct, s.ef), pay = Math.min(bagi(H.ton, dens), H.m3 * H.sf), cap = H.m3 || bagi(bagi(H.ton, dens), H.sf),
+  const pl = FM.prodLoader.fn(L.bucket, L.ff, L.sf, L.ct, s.ef), pay = H.ton > 0 && H.m3 > 0 ? Math.min(bagi(H.ton, dens), H.m3 * H.sf) : H.ton > 0 ? bagi(H.ton, dens) : H.m3 > 0 ? H.m3 * H.sf : 0, cap = H.m3 > 0 ? H.m3 : bagi(bagi(H.ton, dens), H.sf),
     pass = FM.passLoader.fn(cap, L.bucket), loadMin = FM.waktuLoading.fn(pass, L.ct), cyc = FM.cycleTime.fn(pass, L.ct, H.jarak / 1000, H.vIsi, H.vKosong, H.spot, H.antri),
     ph = FM.prodHauler.fn(pay, cyc, s.ef), hpl = FM.haulerPerLoader.fn(cyc, loadMin), nH = _ce(hpl);
-  return { pl, pay, cap, pass, loadMin, cyc, ph, hpl, status: FM.statusPass.fn(pass), ideal: bagi(pl, ph), nH, mf: bagi(nH * loadMin, cyc) };
+  return { pl, pay, cap, pass, loadMin, cyc, ph, hpl, status: cap > 0 ? FM.statusPass.fn(pass) : { status: "ISI KAPASITAS", warna: "merah" }, ideal: bagi(pl, ph), nH, mf: bagi(nH * loadMin, cyc) };
 }
 const obAt = (s, i) => FM.obPlan.fn(s.bb[i], s.srBln[i]);
 function model(s) {
   syncJarak(s);
   const f = fleet(s), fb = fleet(s, s.Hb, s.Lb, s.densBB), cL = cost(s.L, s), cH = cost(s.H, s), cLb = cost(s.Lb, s), cHb = cost(s.Hb, s), rows = [], jam = s.p.jam; let kum = 0;
+  const pre = []; for (let m = 0; m < 12; m++) { const ob = obAt(s, m), bb = s.bb[m], bbB = bagi(bb, s.densBB), nLo = FM.kebutuhanUnit.fn(ob, f.pl, jam), nLb = FM.kebutuhanUnit.fn(bbB, fb.pl, jam);
+    pre.push({ ob, bb, bbB, nLo, nHo: FM.dumpTruckButuh.fn(nLo, f.hpl), nLb, nHb: FM.dumpTruckButuh.fn(nLb, fb.hpl) }); }
+  const peakOB = Math.max(...pre.map((p) => p.ob)), alatUtama = Math.max(...pre.map((p) => p.nLo + p.nHo + p.nLb + p.nHb));
+  const supItems = supportItems(s, peakOB, alatUtama).map((x) => { const sp = s.sp[x.key], ok = sp.harga > 0, c = cost(sp, s), rpJam = ok ? c.tot : 0; return { ...x, ok, c, rpJam, rpBln: FM.biayaSupport.fn(x.butuh, rpJam, jam) }; }), bSup = supItems.reduce((a, x) => a + x.rpBln, 0);
   for (let m = 0; m < 12; m++) {
-    const ob = obAt(s, m), bb = s.bb[m], bbB = bagi(bb, s.densBB), nLo = FM.kebutuhanUnit.fn(ob, f.pl, jam), nHo = FM.dumpTruckButuh.fn(nLo, f.hpl),
-      nLb = FM.kebutuhanUnit.fn(bbB, fb.pl, jam), nHb = FM.dumpTruckButuh.fn(nLb, fb.hpl),
-      bOB = (nLo * cL.tot + nHo * cH.tot) * jam, bBB = (nLb * cLb.tot + nHb * cHb.tot) * jam, biaya = bOB + bBB + s.fixed,
+    const { ob, bb, bbB, nLo, nHo, nLb, nHb } = pre[m],
+      bOB = (nLo * cL.tot + nHo * cH.tot) * jam, bBB = (nLb * cLb.tot + nHb * cHb.tot) * jam, biaya = bOB + bBB + bSup + s.fixed,
       rev = FM.revenue.fn(ob, s.tarifOB, bb, s.tarifBB), gp = FM.grossProfit.fn(rev, biaya), oh = FM.overhead.fn(rev, s.ohd), tax = FM.pajak.fn(gp - oh, s.pph),
       solarL = (nLo * s.L.lph + nHo * s.H.lph + nLb * s.Lb.lph + nHb * s.Hb.lph) * jam;
     kum += bb;
     rows.push({ m: m + 1, jam, ob, bb, bbB, vol: ob + bbB, sr: FM.stripping.fn(ob, bb), totMat: FM.totalMaterial.fn(ob, bb), kum, sisa: FM.sisaCadangan.fn(s.cadangan, kum), nLo, nHo, nLb, nHb, fO: FM.fleetPit.fn(nLo, nHo), fB: FM.fleetPit.fn(nLb, nHb),
       uLo: bagi(ob, nLo * f.pl * jam), uHo: bagi(ob, nHo * f.ph * jam), uLb: bagi(bbB, nLb * fb.pl * jam), uHb: bagi(bbB, nHb * fb.ph * jam),
-      bOB, bBB, biaya, rev, gp, oh, tax, ln: FM.labaBersih.fn(gp, oh, tax), solarL });
+      bOB, bBB, bSup, biaya, rev, gp, oh, tax, ln: FM.labaBersih.fn(gp, oh, tax), solarL });
   }
   const T = (k) => rows.reduce((a, r) => a + r[k], 0), obT = T("ob"), bbT = T("bb"), vol = T("vol"), biaya = T("biaya"), sr = FM.stripping.fn(obT, bbT),
     perBcmOB = bagi(T("bOB"), obT), perTonBB = bagi(T("bBB"), bbT);
   return { f, fb, cL, cH, cLb, cHb, rows, obT, bbT, vol, biaya, rev: T("rev"), gp: T("gp"), ln: T("ln"), sr, perBcmOB, perTonBB, perTonFull: FM.biayaTonBB.fn(perTonBB, sr, perBcmOB),
-    perBcm: bagi(biaya, vol), solarBcm: bagi(T("solarL"), vol), nHavg: T("nHo") / 12, jamAvg: T("jam") / 12, peakOB: Math.max(...rows.map((r) => r.ob)) };
+    perBcm: bagi(biaya, vol), solarBcm: bagi(T("solarL"), vol), nHavg: T("nHo") / 12, jamAvg: T("jam") / 12, peakOB, supItems, bSup };
 }
 /* 02C Alat Support: semua dihitung dari input 02B (jalan, luas pit) dan hasil 02A/02B (OB puncak, alat utama) */
-function support(s, m) {
-  const jl = s.p.jalan, lu = s.p.luas, hj = s.sup.hujan, kr = s.sup.karyawan, pk = m.peakOB, au = unitMax(m),
+function supportItems(s, pk, au) {
+  const jl = s.p.jalan, lu = s.p.luas, hj = s.sup.hujan, kr = s.sup.karyawan,
     it = (key, fm, nama, butuh, rumus) => ({ key, fm, nama, butuh, rumus }),
     items = [it("grader", "grader", "Grader", FM.grader.fn(jl), `CEILING(${fmt(jl, 1)} ÷ 2 km)`), it("waterTruck", "waterTruck", "Water Truck", FM.waterTruck.fn(jl), `CEILING(${fmt(jl, 1)} ÷ 1,5 km)`),
       it("dozerSupport", "dozerSupport", "Dozer Support", FM.dozerSupport.fn(pk), `CEILING(${fmt(pk)} bcm ÷ 100.000)`), it("compactor", "compactor", "Compactor", FM.compactor.fn(jl), `CEILING(${fmt(jl, 1)} ÷ 3 km)`),
       it("pompa", "pompaDewatering", "Pompa Dewatering", FM.pompaDewatering.fn(lu, hj), `CEILING(${fmt(lu, 1)} Ha ÷ 2) + CEILING(${fmt(hj)} hari ÷ 5)`), it("wheelLoader", "wheelLoader", "Wheel Loader", FM.wheelLoader.fn(), "2 unit tetap (1 stockpile, 1 crusher)"),
       it("fuelTruck", "fuelTruck", "Fuel Truck", FM.fuelTruck.fn(au), `CEILING(${au} alat utama ÷ 15)`), it("serviceTruck", "serviceTruck", "Service Truck", FM.serviceTruck.fn(au), `CEILING(${au} alat utama ÷ 20)`),
-      it("lightVehicle", "lightVehicle", "Light Vehicle", FM.lightVehicle.fn(kr), `CEILING(${fmt(kr)} karyawan ÷ 10)`)],
+      it("lightVehicle", "lightVehicle", "Light Vehicle", FM.lightVehicle.fn(kr), `CEILING(${fmt(kr)} karyawan ÷ 10)`)];
+  return items;
+}
+function support(s, m) {
+  const pk = m.peakOB, au = unitMax(m), items = supportItems(s, pk, au),
     g = (k) => items.find((x) => x.key === k).butuh, alerts = [FM.alertPompa.fn(s.sup.pompaAda, g("pompa")), FM.alertWaterTruck.fn(s.sup.wtAda, g("waterTruck"))].filter(Boolean);
   return { items, alerts, peakOB: pk, alatUtama: au, pompa: g("pompa"), wt: g("waterTruck"), total: items.reduce((a, x) => a + x.butuh, 0) };
 }
 function newCtx(s, m, f, Lx, r) {
   const u = support(s, m);
   return { coal1: r.bb, sr1: r.sr, obPlan1: r.ob, cadangan: s.cadangan, kum1: r.kum, kapHauler: f.cap, bucketL: Lx.bucket, passVal: f.pass, loadMin: f.loadMin, cycleMin: f.cyc, hpl: f.hpl,
-    jalan: s.p.jalan, luas: s.p.luas, hujan: s.sup.hujan, karyawan: s.sup.karyawan, peakOB: m.peakOB, alatUtama: u.alatUtama, pompaAda: s.sup.pompaAda, pompaButuh: u.pompa, wtAda: s.sup.wtAda, wtButuh: u.wt };
+    jalan: s.p.jalan, luas: s.p.luas, hujan: s.sup.hujan, karyawan: s.sup.karyawan, peakOB: m.peakOB, alatUtama: u.alatUtama, pompaAda: s.sup.pompaAda, pompaButuh: u.pompa, wtAda: s.sup.wtAda, wtButuh: u.wt, supBln: m.bSup, jamKerja: s.p.jam };
 }
+const hm = (a, k) => (a.isi_manual || []).includes(k);
 function compare(s, a) {
-  const H = Object.assign({}, s.H, { ton: a.kapasitas_bak_ton ?? s.H.ton, m3: a.kapasitas_bak_m3 ?? s.H.m3, lph: a.solar_l_per_jam ?? s.H.lph, harga: hbf(a) ?? a.harga_contoh_usd ?? s.H.harga,
-    nBan: a.jumlah_ban ?? s.H.nBan, uBan: a.umur_ban_jam ?? s.H.uBan, hBan: a.harga_ban_usd ?? s.H.hBan }), f = fleet(s, H), c = cost(H, s);
+  const H = Object.assign({}, s.H, { ton: a.kapasitas_bak_ton ?? 0, m3: a.kapasitas_bak_m3 ?? 0, lph: hm(a, "solar") ? 0 : a.solar_l_per_jam ?? s.H.lph, harga: hm(a, "harga") ? 0 : hbf(a) ?? a.harga_contoh_usd ?? s.H.harga,
+    nBan: a.jumlah_ban ?? s.H.nBan, uBan: a.umur_ban_jam ?? s.H.uBan, hBan: hm(a, "harga_ban") ? 0 : a.harga_ban_usd ?? s.H.hBan }), f = fleet(s, H), c = cost(H, s);
   return { nama: a.merk + " " + a.model, ph: f.ph, tot: c.tot, perBcm: bagi(c.tot, f.ph), solarBcm: bagi(H.lph, f.ph), dummy: hbf(a) == null };
 }
 const DB = () => DATA_ALAT.concat(S.baru);
@@ -116,6 +135,11 @@ function warnings(s) {
   if (m.f.mf > 1.3 || m.fb.mf > 1.3) w.push("Faktor kecocokan alat lebih dari 1,3: hauler terlalu banyak (antri).");
   if (m.rows.some((r) => r.sisa < 0)) w.push("Cadangan awal tidak cukup: kumulatif Coal melebihi cadangan awal (lihat Sisa Cadangan di 02A).");
   support(s, m).alerts.forEach((x) => w.push(x));
+  const NM = { kapasitas: "kapasitas bak", solar: "solar (liter/jam)", harga_ban: "harga ban", harga: "harga beli" };
+  ["L", "H", "Lb", "Hb"].forEach((t) => { const x = s[t], k = (x.manual || []).filter((n) => (n === "kapasitas" ? !(x.ton > 0 || x.m3 > 0) : n === "solar" ? !(x.lph > 0) : n === "harga_ban" ? !(x.hBan > 0) : !(x.harga > 0)));
+    if (k.length) w.push("Data " + x.nama + " belum lengkap: isi " + k.map((n) => NM[n]).join(", ") + " (02B Ubah spesifikasi dan 03 Parameter biaya). Sementara dihitung 0."); });
+  const kosong = Object.values(s.sp).filter((x) => !(x.harga > 0)).map((x) => x.label);
+  if (kosong.length) w.push("Biaya alat support belum diisi untuk: " + kosong.join(", ") + ". Biayanya dihitung Rp 0 di 03 sampai 05 sampai harga dan solarnya diisi di 02C.");
   return w;
 }
 const R = (k, v, w = "H") => `<b class="num" data-f="${k}" data-w="${w}">${v}</b>`;
@@ -132,6 +156,7 @@ function bars(lab, ser, col, names, fv) {
   return `<div class="sc">${lg}${o}</svg></div>`;
 }
 const m0 = () => model(S);
+const sup03 = (m) => `<section><h2>Biaya alat support (Rp/jam)</h2><p class="note">Alat support memakai rumus biaya yang sama dengan loader dan hauler. Alat tanpa data di database (compactor, fuel truck, service truck, light vehicle) tampil "isi manual" dan dihitung Rp 0 sampai harganya diisi di 02C.</p>${tbl(["Alat", "Unit", "Kepemilikan / jam", "Operasi / jam", "Total / jam", "Per bulan"], [...m.supItems.map((x) => [x.nama, x.butuh, x.ok ? rp(x.c.own) : "-", x.ok ? rp(x.c.opr) : "-", x.ok ? rp(x.c.tot) : "<b class=neg>isi manual</b>", rp(x.rpBln)]), ["<b>Total alat support</b>", m.supItems.reduce((q, x) => q + x.butuh, 0), "", "", "", "<b>" + rp(m.bSup) + "</b>"]])}</section>`;
 const pick = (t) => { const x = S[t], list = DB().filter((a) => kindsOf(t).includes(a.jenis)), ms = [...new Set(list.map((a) => a.merk))], mo = list.filter((a) => a.merk === x.merk);
   return `<label>Merk<select data-sel="${t}" data-k="merk">${ms.map((m) => `<option ${m == x.merk ? "selected" : ""}>${m}</option>`).join("")}</select></label><label>Model<select data-sel="${t}" data-k="model">${mo.map((a) => `<option ${a.model == x.model ? "selected" : ""}>${a.model}</option>`).join("")}</select></label>`; };
 const LBL = {
@@ -173,7 +198,7 @@ const V = [
       ["Waktu balik kosong (menit)", fmt(bagi(S.H.jarak / 1000, S.H.vKosong) * 60, 2), fmt(bagi(S.Hb.jarak / 1000, S.Hb.vKosong) * 60, 2)], ["Waktu antri (menit)", fmt(S.H.antri, 2), fmt(S.Hb.antri, 2)],
       ["<b>Cycle Time Hauler (menit)</b>", R("cycleTime", fmt(f.cyc, 2)), R("cycleTime", fmt(fb.cyc, 2), "Hb")], ["<b>Jumlah Hauler per Loader</b>", R("haulerPerLoader", fmt(f.hpl, 2)), R("haulerPerLoader", fmt(fb.hpl, 2), "Hb")],
       ["Produktivitas loader (bcm/jam)", R("prodLoader", fmt(f.pl, 1), "L"), R("prodLoader", fmt(fb.pl, 1), "Lb")], ["<b>Status</b>", R("statusPass", sb(f.status), "L"), R("statusPass", sb(fb.status), "Lb")]])}
-     <p class="note">Status dari Pass: 5 sampai 9 = <span class="bdg hijau">PAS</span>, 10 sampai 12 = <span class="bdg kuning">BOROS</span>, di bawah 4 atau di atas 12 = <span class="bdg merah">TIDAK COCOK</span>. Pass 4 tidak ada di aturan awal, saya beri <span class="bdg kuning">KURANG PAS</span>. Pilih loader dari ${db.filter((a) => ["Excavator", "Wheel Loader"].includes(a.jenis)).length} model dan hauler dari ${db.filter((a) => a.jenis === "Hauler/Dump Truck").length} model di database alat (03).</p>
+     <p class="note">Status dari Pass: 5 sampai 9 = <span class="bdg hijau">PAS</span>, 10 sampai 12 = <span class="bdg kuning">BOROS</span>, di bawah 4 atau di atas 12 = <span class="bdg merah">TIDAK COCOK</span>. Pass 4 tidak ada di aturan awal, saya beri <span class="bdg kuning">KURANG PAS</span>. Bila kapasitas bak hauler kosong di database (beberapa Hino), statusnya <span class="bdg merah">ISI KAPASITAS</span>: isi kapasitas di Ubah spesifikasi. Pilih loader dari ${db.filter((a) => ["Excavator", "Wheel Loader"].includes(a.jenis)).length} model dan hauler dari ${db.filter((a) => a.jenis === "Hauler/Dump Truck").length} model di database alat (03).</p>
      <details><summary>Ubah spesifikasi, kecepatan, dan waktu siklus loader</summary>${adv(["OB: hauler", ["ton", "m3", "sf", "vIsi", "vKosong", "spot", "antri"], "H"], ["OB: loader", ["bucket", "ff", "sf", "ct"], "L"])}${adv(["Coal: hauler", ["ton", "m3", "sf", "vIsi", "vKosong", "spot", "antri"], "Hb"], ["Coal: loader", ["bucket", "ff", "sf", "ct"], "Lb"])}<h3>Faktor kerja</h3><div class="g">${["pa", "ua", "ef"].map((k) => inp(LBL[k], k)).join("")}</div></details>
      <button data-act="baru">Tambah Alat Baru</button></section>
     <section><h2>Kebutuhan Fleet Otomatis</h2>${tbl(["Bulan", "OB (bcm)", "Excavator OB", "Dump Truck OB", "Coal (bcm)", "Excavator Coal", "Dump Truck Coal", "Total alat"],
@@ -187,11 +212,17 @@ const V = [
      <section><h2>02C Alat Support</h2><p class="note">Semua dihitung dari 02B dan 02A: panjang jalan hauling ${fmt(S.p.jalan, 1)} km, luas pit aktif ${fmt(S.p.luas, 1)} Ha, OB bulan puncak ${fmt(u.peakOB)} bcm, alat utama puncak ${u.alatUtama} unit. Ubah angka dasarnya di 02B.</p>
      <div class="g">${inp("Hari hujan per bulan", "sup.hujan")}${inp("Jumlah karyawan", "sup.karyawan")}${inp("Pompa dewatering tersedia (unit)", "sup.pompaAda")}${inp("Water truck tersedia (unit)", "sup.wtAda")}</div></section>
      <section>${tbl(["Alat", "Rumus", "Kebutuhan (unit)", "Tersedia"], [...u.items.map((x) => [x.nama, x.rumus, R(x.fm, x.butuh), x.key === "pompa" ? S.sup.pompaAda + " " + pct(S.sup.pompaAda, x.butuh) : x.key === "waterTruck" ? S.sup.wtAda + " " + pct(S.sup.wtAda, x.butuh) : "-"]), ["<b>Total alat support</b>", "", "<b>" + u.total + "</b>", ""]])}
-     <p class="note">Peringatan merah muncul bila pompa atau water truck yang tersedia kurang dari kebutuhan. Isi jumlah yang Anda punya di kotak Tersedia. Biaya alat support belum masuk ke 03 sampai 05.</p></section>`; },
+     <p class="note">Peringatan merah muncul bila pompa atau water truck yang tersedia kurang dari kebutuhan. Isi jumlah yang Anda punya di kotak Tersedia.</p></section>
+     <section><h2>Biaya alat support</h2>${tbl(["Alat", "Merk", "Model", "Kebutuhan (unit)", "Biaya per jam", "Biaya per bulan"], [...m.supItems.map((x) => { const sp = S.sp[x.key], L = sp.jenis ? DB().filter((a) => a.jenis === sp.jenis) : [], ms = [...new Set(L.map((a) => a.merk))], mo = L.filter((a) => a.merk === sp.merk).map((a) => a.model),
+        sl = (k, op) => `<select data-ssel="${x.key}" data-k="${k}">${op.map((o) => `<option ${o == sp[k] ? "selected" : ""}>${o}</option>`).join("")}</select>`;
+        return [x.nama, sp.jenis ? sl("merk", ms) : "isi manual", sp.jenis ? sl("model", mo) : "isi manual", x.butuh, x.ok ? R("biayaSupport", rp(x.rpJam)) : "<b class=neg>isi manual</b>", R("biayaSupport", rp(x.rpBln))]; }),
+      ["<b>Total alat support</b>", "", "", "", "", "<b>" + rp(m.bSup) + "</b>"]])}
+     <p class="note">Biaya per jam = kepemilikan (depresiasi, bunga, asuransi) + operasi (solar, pelumas, ban, perbaikan, operator), dikali jam kerja ${fmt(S.p.jam)} jam per bulan. Total ini masuk ke biaya bulanan di 04 dan 05. Model dipilih dari database; alat yang datanya kosong harus diisi manual (harga dan solar) di bawah, karena saya tidak mengarang harga. Operator bawaan: 2 untuk alat berat, 1 untuk truk servis dan kendaraan ringan, 0 untuk pompa.</p>
+     <details><summary>Ubah harga, solar, dan parameter biaya alat support</summary>${m.supItems.map((x) => `<h3>${x.nama}</h3><div class="g">${["harga", "lph", "umur", "jam", "sisa", "asr", "nBan", "hBan", "uBan", "fRep", "gaji", "nOpr"].map((k) => inp(LBL[k], "sp." + x.key + "." + k)).join("")}</div>`).join("")}</details></section>`; },
   () => { const U = [["L", "Loader OB"], ["H", "Hauler OB"], ["Lb", "Loader batubara"], ["Hb", "Hauler batubara"]], C = { L: m0().cL, H: m0().cH, Lb: m0().cLb, Hb: m0().cHb }, rows = [["Depresiasi", "depresiasi", "d"], ["Bunga", "bunga", "b"], ["Asuransi", "asuransi", "as"], ["Total biaya kepemilikan", "totalOwning", "own"], ["Solar", "solar", "so"], ["Pelumas", "pelumas", "pl"], ["Ban", "ban", "bn"], ["Perbaikan", "perbaikan", "rep"], ["Operator", "operator", "op"], ["Total biaya operasi", "totalOperating", "opr"], ["Total per jam", "totalOperating", "tot"], ["Tarif sewa", "tarifSewa", "sewa"]];
-    return `<section><h2>03 Biaya Alat (Rp/jam)</h2>${estNote(S)}<p class="note">ESTIMASI: harga alat memakai harga contoh (data_alat.js: harga_contoh_usd, sama untuk semua model sejenis) dan harga ban memakai contoh karena harga_ban_usd kosong. Isi harga dari penawaran dealer pada Parameter biaya di bawah.</p>${tbl(["Komponen", ...U.map((u) => u[1])], [["Harga beli per unit (Rp)", ...U.map((u) => rp(S[u[0]].harga * S.kurs))], ...rows.map((r) => [r[0], ...U.map((u) => R(r[1], rp(C[u[0]][r[2]]), u[0]))])])}</section><section><h2>Parameter biaya</h2>${U.map((u) => `<h3>${u[1]}</h3><div class="g">${["harga", "umur", "jam", "sisa", "asr", "lph", "nBan", "hBan", "uBan", "fRep", "gaji", "nOpr"].map((k) => inp(LBL[k], u[0] + "." + k)).join("")}</div>`).join("")}</section>`; },
-  () => { const m = model(S), pendTon = S.tarifBB + m.sr * S.tarifOB; return `<section><h2>04 Biaya Aktivitas</h2>${tbl(["Komponen", "Nilai", "Satuan"], [["SR rata-rata", R("stripping", fmt(m.sr, 2)), "bcm/ton"], ["Biaya OB (alat)", rp(m.perBcmOB), "Rp/bcm"], ["Biaya penambangan batubara (alat)", rp(m.perTonBB), "Rp/ton"], ["Biaya batubara termasuk beban OB (SR × biaya OB)", R("biayaTonBB", rp(m.perTonFull)), "Rp/ton"], ["Pendapatan per ton batubara termasuk OB (tarif batubara + SR × tarif OB)", rp(pendTon), "Rp/ton"], ["Total sistem per bcm (termasuk biaya tetap)", R("biayaPerBcm", rp(m.perBcm)), "Rp/bcm"], ["Solar", R("solarPerBcm", fmt(m.solarBcm, 3)), "liter/bcm"]])}<p class="note">Biaya per ton batubara termasuk OB dibandingkan dengan pendapatan per ton pada baris di bawahnya: selisihnya adalah margin per ton batubara sebelum overhead dan pajak.</p></section><section><h2>Kebutuhan Investasi Alat (jika dibeli)</h2>${estNote(S)}${(() => { const b = beliSewa(S, m); return tbl(["Alat", "Unit puncak", "Harga beli per unit", "Investasi"], [...b.map((x) => [x.nama, x.pk, rp(x.h), R("investasi", rp(x.inv), x.t)]), ["Total", b.reduce((a, x) => a + x.pk, 0), "", rp(b.reduce((a, x) => a + x.inv, 0))]]) + (b.some((x) => x.dummy) ? "<p class=note>Sebagian harga beli masih harga contoh (data_alat.js belum berisi harga beli alat tersebut).</p>" : ""); })()}</section><section><h2>Simulasi What-If</h2><label>Harga solar naik <span id=v1>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><label>Ketersediaan fisik alat turun <span id=v2>0</span> poin %<input type=range min=0 max=20 value=0 data-wi></label><label>Kurs naik <span id=v3>0</span>%<input type=range min=-20 max=30 value=0 data-wi></label><label>SR naik <span id=v4>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><div id=wi></div></section>`; },
-  () => { const m = model(S); return `<section><h2>05 Finansial</h2>${tbl(["Bulan", "Pendapatan", "Biaya", "Laba kotor", "Biaya umum kantor pusat", "Pajak", "Laba bersih"], [...m.rows.map((r) => [r.m, rp(r.rev), rp(r.biaya), rp(r.gp), rp(r.oh), rp(r.tax), rp(r.ln)]), ["Total", R("revenue", rp(m.rev)), rp(m.biaya), R("grossProfit", rp(m.gp)), R("overhead", rp(m.rows.reduce((a, r) => a + r.oh, 0))), R("pajak", rp(m.rows.reduce((a, r) => a + r.tax, 0))), R("labaBersih", rp(m.ln))]])}<h3>Pendapatan (oranye) dibanding biaya (hitam), dalam Rp</h3>${bars(m.rows.map((r) => "Bulan " + r.m), [m.rows.map((r) => r.rev), m.rows.map((r) => r.biaya)], ["#f57c00", "#111"], ["Pendapatan", "Biaya"])}<h3>Biaya per bcm</h3>${bars(["Biaya per bcm", "Tarif OB"], [[m.perBcm, S.tarifOB]], ["#f57c00"], ["Rp per bcm"])}</section><section><h2>Beli dibanding Sewa (12 bulan)</h2>${estNote(S)}${(() => { const b = beliSewa(S, m), T = (f) => b.reduce((a, x) => a + x[f], 0); return tbl(["Alat", "Biaya jika dibeli", "Biaya jika disewa", "Selisih (sewa dikurangi beli)", "Balik modal (bulan)"], [...b.map((x) => [x.nama, rp(x.beli), rp(x.sewa), rp(x.sel = x.sewa - x.beli), R("balikModal", x.bm > 0 ? fmt(x.bm, 1) : "-", x.t)]), ["Total", rp(T("beli")), rp(T("sewa")), rp(T("sewa") - T("beli")), ""]]) + "<p class=note>Biaya beli = kepemilikan + operasi; sewa = tarif sewa (biaya × (1 + margin)). Balik modal = investasi ÷ hemat kas per bulan (sewa dikurangi operasi, bunga, asuransi).</p>"; })()}</section>`; },
+    return `<section><h2>03 Biaya Alat (Rp/jam)</h2>${estNote(S)}<p class="note">ESTIMASI: harga alat memakai harga contoh (data_alat.js: harga_contoh_usd, sama untuk semua model sejenis) dan harga ban memakai contoh karena harga_ban_usd kosong. Isi harga dari penawaran dealer pada Parameter biaya di bawah.</p>${tbl(["Komponen", ...U.map((u) => u[1])], [["Harga beli per unit (Rp)", ...U.map((u) => rp(S[u[0]].harga * S.kurs))], ...rows.map((r) => [r[0], ...U.map((u) => R(r[1], rp(C[u[0]][r[2]]), u[0]))])])}</section>${sup03(m0())}<section><h2>Parameter biaya</h2>${U.map((u) => `<h3>${u[1]}</h3><div class="g">${["harga", "umur", "jam", "sisa", "asr", "lph", "nBan", "hBan", "uBan", "fRep", "gaji", "nOpr"].map((k) => inp(LBL[k], u[0] + "." + k)).join("")}</div>`).join("")}</section>`; },
+  () => { const m = model(S), pendTon = S.tarifBB + m.sr * S.tarifOB; return `<section><h2>04 Biaya Aktivitas</h2>${tbl(["Komponen", "Nilai", "Satuan"], [["SR rata-rata", R("stripping", fmt(m.sr, 2)), "bcm/ton"], ["Biaya OB (alat)", rp(m.perBcmOB), "Rp/bcm"], ["Biaya penambangan batubara (alat)", rp(m.perTonBB), "Rp/ton"], ["Biaya batubara termasuk beban OB (SR × biaya OB)", R("biayaTonBB", rp(m.perTonFull)), "Rp/ton"], ["Pendapatan per ton batubara termasuk OB (tarif batubara + SR × tarif OB)", rp(pendTon), "Rp/ton"], ["Biaya alat support (Rp/bulan)", R("biayaSupport", rp(m.bSup)), "Rp/bulan"], ["Total sistem per bcm (termasuk biaya tetap dan alat support)", R("biayaPerBcm", rp(m.perBcm)), "Rp/bcm"], ["Solar", R("solarPerBcm", fmt(m.solarBcm, 3)), "liter/bcm"]])}<p class="note">Biaya per ton batubara termasuk OB dibandingkan dengan pendapatan per ton pada baris di bawahnya: selisihnya adalah margin per ton batubara sebelum overhead dan pajak.</p></section><section><h2>Kebutuhan Investasi Alat (jika dibeli)</h2>${estNote(S)}${(() => { const b = beliSewa(S, m); return tbl(["Alat", "Unit puncak", "Harga beli per unit", "Investasi"], [...b.map((x) => [x.nama, x.pk, x.h > 0 ? rp(x.h) : "<b class=neg>isi manual</b>", x.sup ? rp(x.inv) : R("investasi", rp(x.inv), x.t)]), ["Total", b.reduce((a, x) => a + x.pk, 0), "", rp(b.reduce((a, x) => a + x.inv, 0))]]) + (b.some((x) => x.dummy && !x.sup) ? "<p class=note>Sebagian harga beli masih harga contoh (data_alat.js belum berisi harga beli alat tersebut).</p>" : "") + (b.some((x) => x.sup && x.dummy) ? "<p class=note>Alat support yang harganya belum diisi (isi manual di 02C) dihitung Rp 0.</p>" : ""); })()}</section><section><h2>Simulasi What-If</h2><label>Harga solar naik <span id=v1>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><label>Ketersediaan fisik alat turun <span id=v2>0</span> poin %<input type=range min=0 max=20 value=0 data-wi></label><label>Kurs naik <span id=v3>0</span>%<input type=range min=-20 max=30 value=0 data-wi></label><label>SR naik <span id=v4>0</span>%<input type=range min=-30 max=50 value=0 data-wi></label><div id=wi></div></section>`; },
+  () => { const m = model(S); return `<section><h2>05 Finansial</h2>${tbl(["Bulan", "Pendapatan", "Biaya", "Laba kotor", "Biaya umum kantor pusat", "Pajak", "Laba bersih"], [...m.rows.map((r) => [r.m, rp(r.rev), rp(r.biaya), rp(r.gp), rp(r.oh), rp(r.tax), rp(r.ln)]), ["Total", R("revenue", rp(m.rev)), rp(m.biaya), R("grossProfit", rp(m.gp)), R("overhead", rp(m.rows.reduce((a, r) => a + r.oh, 0))), R("pajak", rp(m.rows.reduce((a, r) => a + r.tax, 0))), R("labaBersih", rp(m.ln))]])}<p class="note">Biaya per bulan = alat OB + alat batubara + alat support (02C) + biaya tetap.</p><h3>Pendapatan (oranye) dibanding biaya (hitam), dalam Rp</h3>${bars(m.rows.map((r) => "Bulan " + r.m), [m.rows.map((r) => r.rev), m.rows.map((r) => r.biaya)], ["#f57c00", "#111"], ["Pendapatan", "Biaya"])}<h3>Biaya per bcm</h3>${bars(["Biaya per bcm", "Tarif OB"], [[m.perBcm, S.tarifOB]], ["#f57c00"], ["Rp per bcm"])}</section><section><h2>Beli dibanding Sewa (12 bulan)</h2>${estNote(S)}${(() => { const b = beliSewa(S, m), T = (f) => b.reduce((a, x) => a + x[f], 0); return tbl(["Alat", "Biaya jika dibeli", "Biaya jika disewa", "Selisih (sewa dikurangi beli)", "Balik modal (bulan)"], [...b.map((x) => [x.nama, rp(x.beli), rp(x.sewa), rp(x.sel = x.sewa - x.beli), x.sup ? (x.bm > 0 ? fmt(x.bm, 1) : "-") : R("balikModal", x.bm > 0 ? fmt(x.bm, 1) : "-", x.t)]), ["Total", rp(T("beli")), rp(T("sewa")), rp(T("sewa") - T("beli")), ""]]) + "<p class=note>Biaya beli = kepemilikan + operasi; sewa = tarif sewa (biaya × (1 + margin)). Balik modal = investasi ÷ hemat kas per bulan (sewa dikurangi operasi, bunga, asuransi).</p>"; })()}</section>`; },
   () => { const w = warnings(S), ok = !w.length; return `<section><h2>06 Approval</h2>${w.length ? w.map((x) => `<p class="neg">✖ ${x}</p>`).join("") : "<p>✔ Validasi lolos.</p>"}<p>Project Manager: <b>${S.appr.pm ? "Disetujui" : "Belum"}</b> <button data-act="pm">Ubah persetujuan Project Manager</button></p><p>Kantor Pusat: <b>${S.appr.ho ? "Disetujui" : "Belum"}</b> <button data-act="ho">Ubah persetujuan Kantor Pusat</button></p><h3>Status Master Budget: ${ok && S.appr.pm && S.appr.ho ? "✔ SIAP DIKUNCI" : "BELUM"}</h3></section>`; },
   () => { const m = model(S), b = { unit: m.nHavg, jam: m.jamAvg, PA: S.pa, UA: S.ua, prod: m.f.ph }, a = { unit: S.ak.unit, jam: m.jamAvg, PA: S.ak.pa, UA: S.ak.ua, prod: S.ak.prod }, ob = (x) => x.unit * x.jam * x.PA * x.UA * x.prod, wf = FM.waterfall.fn(b, a), lain = S.ak.total ? S.ak.total - ob(a) : 0;
     return `<section><h2>07 Kontrol (aktual dibanding anggaran, produksi hauler dalam bcm/bulan)</h2><div class="g">${inp("Unit aktual", "ak.unit")}${inp("Ketersediaan fisik alat aktual", "ak.pa")}${inp("Pemanfaatan alat aktual", "ak.ua")}${inp("Produktivitas aktual (bcm/jam)", "ak.prod")}${inp("Total aktual (bcm, opsional)", "ak.total")}</div>${tbl(["Efek", "bcm/bulan"], [["Anggaran", fmt(ob(b))], ...wf.map((r) => [{ unit: "Jumlah unit", PA: "Ketersediaan fisik alat", UA: "Pemanfaatan alat", prod: "Produktivitas" }[r[0]], R("waterfall", fmt(r[1]))]), ["Lainnya", fmt(lain)], ["Aktual", fmt(S.ak.total || ob(a))]])}${bars(["Jumlah unit", "Ketersediaan fisik", "Pemanfaatan alat", "Produktivitas", "Lainnya"], [[...wf.map((r) => r[1]), lain]], ["#f57c00"])}</section>`; }
@@ -216,10 +247,12 @@ function whatIf() {
 }
 /* ===== Harga beli, investasi, beli dibanding sewa ===== */
 function beliSewa(s, m) {
+  const sup = m.supItems.map((x) => { const jm = x.butuh * s.p.jam * 12, c = x.c, h = x.ok ? s.sp[x.key].harga * s.kurs : 0, inv = x.butuh * h, hemat = x.ok ? jm * (c.sewa - (c.opr + c.b + c.as)) / 12 : 0;
+    return { nama: x.nama, t: "H", sup: true, pk: x.butuh, h, inv, beli: x.ok ? jm * c.tot : 0, sewa: x.ok ? jm * c.sewa : 0, hemat, bm: bagi(inv, hemat), dummy: !x.ok }; });
   return [["Loader OB", "L", "nLo", m.cL], ["Hauler OB", "H", "nHo", m.cH], ["Loader batubara", "Lb", "nLb", m.cLb], ["Hauler batubara", "Hb", "nHb", m.cHb]].map(([nama, t, n, c]) => {
     const jm = m.rows.reduce((a, r) => a + r[n] * r.jam, 0), pk = Math.max(...m.rows.map((r) => r[n])), h = s[t].harga * s.kurs, inv = pk * h, hemat = jm * (c.sewa - (c.opr + c.b + c.as)) / 12;
     return { nama, t, pk, h, inv, beli: jm * c.tot, sewa: jm * c.sewa, hemat, bm: bagi(inv, hemat), dummy: !!s[t].dummy };
-  });
+  }).concat(sup);
 }
 function bsCtx(s, m, w) { const b = beliSewa(s, m)[["L", "H", "Lb", "Hb"].indexOf(w)]; return b ? { unitPuncak: b.pk, hargaBeliRp: b.h, investasi: b.inv, hematBulan: b.hemat } : {}; }
 /* ===== Asisten project (khusus project ini) ===== */
@@ -232,7 +265,7 @@ function komposisi(m) {
 }
 function alatParam(s, a) {
   const kb = a.jenis === "Hauler/Dump Truck" ? s.H : s.L;
-  return Object.assign({}, kb, { ton: a.kapasitas_bak_ton ?? kb.ton, m3: a.kapasitas_bak_m3 ?? kb.m3, bucket: a.kapasitas_bucket_m3 ?? kb.bucket, harga: hbf(a) ?? a.harga_contoh_usd ?? kb.harga, lph: a.solar_l_per_jam ?? kb.lph, umur: a.umur_ekonomis_tahun ?? kb.umur, jam: a.jam_per_tahun ?? kb.jam, nBan: a.jumlah_ban ?? kb.nBan, uBan: a.umur_ban_jam ?? kb.uBan, hBan: a.harga_ban_usd ?? kb.hBan, gaji: a.gaji_operator_bln ?? kb.gaji });
+  const hv = a.jenis === "Hauler/Dump Truck"; return Object.assign({}, kb, { ton: hv ? a.kapasitas_bak_ton ?? 0 : a.kapasitas_bak_ton ?? kb.ton, m3: hv ? a.kapasitas_bak_m3 ?? 0 : a.kapasitas_bak_m3 ?? kb.m3, bucket: a.kapasitas_bucket_m3 ?? kb.bucket, harga: hm(a, "harga") ? 0 : hbf(a) ?? a.harga_contoh_usd ?? kb.harga, lph: hm(a, "solar") ? 0 : a.solar_l_per_jam ?? kb.lph, umur: a.umur_ekonomis_tahun ?? kb.umur, jam: a.jam_per_tahun ?? kb.jam, nBan: a.jumlah_ban ?? kb.nBan, uBan: a.umur_ban_jam ?? kb.uBan, hBan: hm(a, "harga_ban") ? 0 : a.harga_ban_usd ?? kb.hBan, gaji: a.gaji_operator_bln ?? kb.gaji });
 }
 function skenario(s, v, p) {
   const s2 = J(s), f = 1 + p / 100;
@@ -309,6 +342,7 @@ function init() {
   });
   document.addEventListener("change", (e) => { const t = e.target, d = t.dataset;
     if (d.chk) { S[d.chk] = t.checked; save(); render(); } else if (d.p) { setP(d.p, parseFloat(t.value) || 0); syncJarak(S); save(); render(); }
+    else if (d.ssel) { const x = S.sp[d.ssel]; x[d.k] = t.value; const L = DB().filter((a) => a.jenis === x.jenis); if (d.k === "merk") x.model = L.find((a) => a.merk === t.value).model; const a = L.find((a) => a.merk === x.merk && a.model === x.model); if (a) fillSup(x, a); save(); render(); }
     else if (d.sel) { const x = S[d.sel]; x[d.k] = t.value; if (d.k === "merk") x.model = DB().find((a) => kindsOf(d.sel).includes(a.jenis) && a.merk === t.value).model; applyAlat(S, d.sel); save(); render(); }
     else if (d.cmp) { const i = +d.cmp; S.cmp = t.checked ? [...S.cmp, i].slice(-3) : S.cmp.filter((x) => x !== i); save(); render(); }
     else if (t.id === "imp") { const r = new FileReader(); r.onload = (ev) => { const ws = XLSX.read(ev.target.result, { type: "array" }); XLSX.utils.sheet_to_json(ws.Sheets["Input"], { header: 1 }).forEach(([k, v]) => { try { if (typeof v === "number") setP(k, v); } catch (x) {} }); syncJarak(S); save(); render(); }; r.readAsArrayBuffer(t.files[0]); } });
